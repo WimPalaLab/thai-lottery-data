@@ -1,0 +1,85 @@
+{
+ "schema_version": 2,
+ "kind": "small_prediction_evaluation",
+ "snapshot": "2026-11-16.json",
+ "snapshot_sha256": "805f38d2ac7d252f0d790d6b08847e138dd40cfe10f05eb3e82e8016bcade1a4",
+ "model_version": "small-v1",
+ "target_draw_date": "2026-11-16",
+ "actual_draw_date": "2026-11-16",
+ "actual_trust_level": "official",
+ "snapshot_created_at": "2026-11-05T10:45:14Z",
+ "draw_cutoff": "2026-11-16T07:00:00Z",
+ "lead_time_hours": 260.2,
+ "evaluated_at": "2026-11-16T19:59:06Z",
+ "status": "evaluated",
+ "small_results": {
+  "last2": {
+   "count": 5,
+   "candidates": [
+    "65",
+    "69",
+    "62",
+    "67",
+    "66"
+   ],
+   "winners": [
+    "06"
+   ],
+   "available": true,
+   "hits": 0,
+   "exact_hits": [],
+   "hits_in_top_n": [
+    "06"
+   ],
+   "random_expected": 0.05
+  },
+  "back3": {
+   "count": 10,
+   "candidates": [
+    "094",
+    "044",
+    "064",
+    "004",
+    "006",
+    "008",
+    "074",
+    "606",
+    "664",
+    "304"
+   ],
+   "winners": [
+    "106",
+    "782"
+   ],
+   "available": true,
+   "hits": 0,
+   "exact_hits": [],
+   "hits_in_top_n": [],
+   "random_expected": 0.02
+  },
+  "front3": {
+   "count": 10,
+   "candidates": [
+    "318",
+    "331",
+    "111",
+    "310",
+    "300",
+    "335",
+    "912",
+    "131",
+    "931",
+    "312"
+   ],
+   "winners": [
+    "101",
+    "938"
+   ],
+   "available": true,
+   "hits": 0,
+   "exact_hits": [],
+   "hits_in_top_n": [],
+   "random_expected": 0.02
+  }
+ }
+}

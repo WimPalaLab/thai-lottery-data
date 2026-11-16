@@ -1,0 +1,12 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "draw_date": "2026-11-16",
+   "retrieved_at": "2026-11-16T19:59:05Z",
+   "source": "glo.or.th API",
+   "source_url": "https://www.glo.or.th/api/checking/getLotteryResult",
+   "status": "added"
+  }
+ ]
+}
