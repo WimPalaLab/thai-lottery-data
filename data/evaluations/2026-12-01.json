@@ -1,0 +1,224 @@
+{
+ "schema_version": 2,
+ "kind": "prediction_evaluation",
+ "snapshot": "2026-12-01.json",
+ "snapshot_sha256": "5be8a82aef3d287d1e090985917739d87058713df21e89e4a5302b3047d4574e",
+ "model_version": "hybrid-v1",
+ "target_draw_date": "2026-12-01",
+ "actual_draw_date": "2026-12-01",
+ "actual_trust_level": "official",
+ "snapshot_created_at": "2026-11-16T20:00:51Z",
+ "draw_cutoff": "2026-12-01T07:00:00Z",
+ "lead_time_hours": 347.0,
+ "evaluated_at": "2026-12-01T18:20:23Z",
+ "status": "evaluated",
+ "results": {
+  "first": {
+   "count": 3,
+   "candidates": [
+    "100704",
+    "811411",
+    "100004"
+   ],
+   "winners": 1,
+   "available": true,
+   "exact_hits": [],
+   "hits_in_top_n": [],
+   "random_expected": 3e-06,
+   "alternatives": {
+    "global": 0,
+    "prize": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "E": 0,
+    "F": 0
+   }
+  },
+  "second": {
+   "count": 5,
+   "candidates": [
+    "226200",
+    "200802",
+    "200902",
+    "800202",
+    "220902"
+   ],
+   "winners": 5,
+   "available": true,
+   "exact_hits": [],
+   "hits_in_top_n": [],
+   "random_expected": 2.5e-05,
+   "alternatives": {
+    "global": 0,
+    "prize": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "E": 0,
+    "F": 0
+   }
+  },
+  "third": {
+   "count": 8,
+   "candidates": [
+    "355650",
+    "387558",
+    "387550",
+    "355658",
+    "387553",
+    "356550",
+    "355550",
+    "355651"
+   ],
+   "winners": 10,
+   "available": true,
+   "exact_hits": [],
+   "hits_in_top_n": [],
+   "random_expected": 8e-05,
+   "alternatives": {
+    "global": 0,
+    "prize": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "E": 0,
+    "F": 0
+   }
+  },
+  "fourth": {
+   "count": 10,
+   "candidates": [
+    "200002",
+    "200202",
+    "000002",
+    "000202",
+    "249202",
+    "400002",
+    "400092",
+    "246202",
+    "200992",
+    "300002"
+   ],
+   "winners": 50,
+   "available": true,
+   "exact_hits": [],
+   "hits_in_top_n": [],
+   "random_expected": 0.0005,
+   "alternatives": {
+    "global": 0,
+    "prize": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "E": 0,
+    "F": 0
+   }
+  },
+  "fifth": {
+   "count": 10,
+   "candidates": [
+    "220060",
+    "806060",
+    "226200",
+    "266060",
+    "226300",
+    "226660",
+    "226306",
+    "226066",
+    "220800",
+    "006306"
+   ],
+   "winners": 100,
+   "available": true,
+   "exact_hits": [],
+   "hits_in_top_n": [],
+   "random_expected": 0.001,
+   "alternatives": {
+    "global": 0,
+    "prize": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "E": 0,
+    "F": 0
+   }
+  }
+ },
+ "ticket_wins": [],
+ "exact_hits_total": 0,
+ "random_expected_total": 0.001608,
+ "small_results": {
+  "last2": {
+   "count": 5,
+   "candidates": [
+    "65",
+    "66",
+    "69",
+    "62",
+    "67"
+   ],
+   "winners": [
+    "83"
+   ],
+   "available": true,
+   "hits": 0,
+   "exact_hits": [],
+   "hits_in_top_n": [],
+   "random_expected": 0.05
+  },
+  "back3": {
+   "count": 10,
+   "candidates": [
+    "094",
+    "006",
+    "044",
+    "004",
+    "064",
+    "606",
+    "008",
+    "074",
+    "906",
+    "664"
+   ],
+   "winners": [
+    "417",
+    "792"
+   ],
+   "available": true,
+   "hits": 0,
+   "exact_hits": [],
+   "hits_in_top_n": [],
+   "random_expected": 0.02
+  },
+  "front3": {
+   "count": 10,
+   "candidates": [
+    "318",
+    "111",
+    "331",
+    "131",
+    "931",
+    "335",
+    "431",
+    "300",
+    "231",
+    "310"
+   ],
+   "winners": [
+    "276",
+    "866"
+   ],
+   "available": true,
+   "hits": 0,
+   "exact_hits": [],
+   "hits_in_top_n": [],
+   "random_expected": 0.02
+  }
+ }
+}
