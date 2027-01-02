@@ -21,6 +21,13 @@
    "source": "glo.or.th API",
    "source_url": "https://www.glo.or.th/api/checking/getLotteryResult",
    "status": "added"
+  },
+  {
+   "draw_date": "2027-01-02",
+   "retrieved_at": "2027-01-02T16:44:43Z",
+   "source": "glo.or.th API",
+   "source_url": "https://www.glo.or.th/api/checking/getLotteryResult",
+   "status": "added"
   }
  ]
 }

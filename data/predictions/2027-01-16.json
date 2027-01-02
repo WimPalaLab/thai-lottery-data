@@ -1,0 +1,5362 @@
+{
+ "schema_version": 2,
+ "kind": "prediction_snapshot",
+ "model_version": "hybrid-v1",
+ "target_draw_date": "2027-01-16",
+ "target_is_estimate": true,
+ "created_at": "2027-01-02T16:46:47Z",
+ "training_data_through": "2027-01-02",
+ "training_draw_count": 765,
+ "training_numbers": {
+  "first": 765,
+  "second": 3195,
+  "third": 6390,
+  "fourth": 31950,
+  "fifth": 63900
+ },
+ "csv_sha256": "34b1ee76891bc29f4401fa50846280ccd670c2cffdcebf67748a06e031c6743c",
+ "config": {
+  "model_version": "hybrid-v1",
+  "feature_weights": {
+   "digit": 0.2,
+   "position": 0.2,
+   "pattern": 0.15,
+   "time_window": 0.15,
+   "distribution": 0.1,
+   "statistical": 0.2
+  },
+  "smoothing": {
+   "digit_alpha": 10,
+   "position_alpha": 10,
+   "pair_alpha": 2,
+   "triplet_alpha": 5,
+   "markov_alpha": 5,
+   "class_strength": 50,
+   "time_window_strength": 50
+  },
+  "time_window_draws": 24,
+  "hybrid_experiments": {
+   "A": 0.2,
+   "B": 0.3,
+   "C": 0.4,
+   "D": 0.5,
+   "E": 0.6,
+   "F": 0.7
+  },
+  "default_experiment": "C",
+  "use_tuned_experiment": true,
+  "candidate_counts": {
+   "first": 3,
+   "second": 5,
+   "third": 8,
+   "fourth": 10,
+   "fifth": 10
+  },
+  "report_top_n": 20,
+  "backtest": {
+   "min_training_draws": 100,
+   "holdout_start": "2017-01-01",
+   "random_trials": 2000,
+   "random_seed": 20261105,
+   "stability_blocks": 4
+  },
+  "small_numbers": {
+   "model_version": "small-v1",
+   "kinds": [
+    "last2",
+    "back3",
+    "front3"
+   ],
+   "feature_weights": {
+    "position": 0.35,
+    "digit": 0.15,
+    "number": 0.25,
+    "recent": 0.25
+   },
+   "smoothing": {
+    "position_alpha": 10,
+    "digit_alpha": 10,
+    "number_alpha": 2,
+    "recent_strength": 50
+   },
+   "recent_draws": 24,
+   "candidate_counts": {
+    "last2": 5,
+    "back3": 10,
+    "front3": 10
+   },
+   "report_top_n": 20,
+   "backtest": {
+    "min_training_draws": 100,
+    "holdout_start": "2017-01-01",
+    "stability_blocks": 4
+   }
+  }
+ },
+ "config_sha": "64ff9ea9fe99d8a304da9e21616589e685339f0f48cdc8faab6b780915d0383e",
+ "code_sha": "24d2a68488ad2a80b916389ddeaca89ca83f11884f02a400dac831cd92418398",
+ "hybrid_weights": {
+  "first": {
+   "experiment": "B",
+   "global": 0.3,
+   "prize_specific": 0.7
+  },
+  "second": {
+   "experiment": "F",
+   "global": 0.7,
+   "prize_specific": 0.3
+  },
+  "third": {
+   "experiment": "A",
+   "global": 0.2,
+   "prize_specific": 0.8
+  },
+  "fourth": {
+   "experiment": "A",
+   "global": 0.2,
+   "prize_specific": 0.8
+  },
+  "fifth": {
+   "experiment": "A",
+   "global": 0.2,
+   "prize_specific": 0.8
+  }
+ },
+ "tuning": {
+  "source": "backtest validation",
+  "validation": {
+   "from": "2004-06-16",
+   "to": "2016-12-30",
+   "draws": 302
+  },
+  "metric": "mean_pct",
+  "chosen": {
+   "first": "B",
+   "second": "F",
+   "third": "A",
+   "fourth": "A",
+   "fifth": "A"
+  }
+ },
+ "candidate_counts": {
+  "first": 3,
+  "second": 5,
+  "third": 8,
+  "fourth": 10,
+  "fifth": 10
+ },
+ "predictions": {
+  "first": [
+   {
+    "number": "100004",
+    "rank": 1,
+    "global_score": 83.494,
+    "prize_score": 86.895,
+    "hybrid_score": 100.0,
+    "global_z": 3.0297,
+    "prize_z": 2.9673,
+    "hybrid_z": 2.986,
+    "global_rank": 1653,
+    "prize_rank": 511,
+    "contributions": [
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.899,
+      "contribution": 0.5847,
+      "detail": "รูปแบบ \"ซ้ำ 4 ตัว\": กลุ่มนี้พบ 3.1% (ถ้าสุ่ม 2.4%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.646,
+      "contribution": 0.4426,
+      "detail": "หลักที่ 6 เป็น 4: พบ 11.91% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "time_window",
+      "scope": "prize",
+      "z": 1.932,
+      "contribution": 0.3896,
+      "detail": "ช่วงล่าสุด หลักที่ 2 เป็น 0 บ่อยกว่าระยะยาว (13.5% เทียบ 9.9%)"
+     }
+    ]
+   },
+   {
+    "number": "100704",
+    "rank": 2,
+    "global_score": 77.253,
+    "prize_score": 88.747,
+    "hybrid_score": 99.272,
+    "global_z": 2.4721,
+    "prize_z": 3.1354,
+    "hybrid_z": 2.9364,
+    "global_rank": 8778,
+    "prize_rank": 237,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.002,
+      "contribution": 0.5385,
+      "detail": "หลักที่ 4→5: 7→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "time_window",
+      "scope": "prize",
+      "z": 2.257,
+      "contribution": 0.4553,
+      "detail": "ช่วงล่าสุด หลักที่ 2 เป็น 0 บ่อยกว่าระยะยาว (13.5% เทียบ 9.9%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.646,
+      "contribution": 0.4426,
+      "detail": "หลักที่ 6 เป็น 4: พบ 11.91% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "100564",
+    "rank": 3,
+    "global_score": 70.376,
+    "prize_score": 91.184,
+    "hybrid_score": 98.838,
+    "global_z": 1.8575,
+    "prize_z": 3.3566,
+    "hybrid_z": 2.9069,
+    "global_rank": 36759,
+    "prize_rank": 84,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.072,
+      "contribution": 0.5571,
+      "detail": "หลักที่ 1→2: 1→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.865,
+      "contribution": 0.5015,
+      "detail": "หลักที่ 6 เป็น 4: พบ 11.91% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.365,
+      "contribution": 0.477,
+      "detail": "3 หลักแรก 100 เคยพบ 5 ครั้ง, 3 หลักท้าย 564 เคยพบ 3 ครั้ง"
+     }
+    ]
+   },
+   {
+    "number": "100414",
+    "rank": 4,
+    "global_score": 59.715,
+    "prize_score": 95.523,
+    "hybrid_score": 98.69,
+    "global_z": 0.9049,
+    "prize_z": 3.7505,
+    "hybrid_z": 2.8968,
+    "global_rank": 183884,
+    "prize_rank": 16,
+    "contributions": [
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 3.126,
+      "contribution": 0.6306,
+      "detail": "รูปแบบ \"ซ้ำ 3 คู่\": กลุ่มนี้พบ 3.1% (ถ้าสุ่ม 2.4%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.1,
+      "contribution": 0.5648,
+      "detail": "หลักที่ 6 เป็น 4: พบ 11.91% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 1.804,
+      "contribution": 0.485,
+      "detail": "มีเลข 1 ซึ่งพบ 10.55% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "100005",
+    "rank": 5,
+    "global_score": 83.313,
+    "prize_score": 85.195,
+    "hybrid_score": 98.343,
+    "global_z": 3.0135,
+    "prize_z": 2.813,
+    "hybrid_z": 2.8731,
+    "global_rank": 1740,
+    "prize_rank": 977,
+    "contributions": [
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 3.407,
+      "contribution": 0.6873,
+      "detail": "รูปแบบ \"ซ้ำ 4 ตัว\": กลุ่มนี้พบ 3.1% (ถ้าสุ่ม 2.4%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 1.303,
+      "contribution": 0.3504,
+      "detail": "มีเลข 1 ซึ่งพบ 10.55% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.283,
+      "contribution": 0.3452,
+      "detail": "หลักที่ 1→2: 1→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "105604",
+    "rank": 6,
+    "global_score": 70.183,
+    "prize_score": 90.13,
+    "hybrid_score": 97.78,
+    "global_z": 1.8403,
+    "prize_z": 3.261,
+    "hybrid_z": 2.8348,
+    "global_rank": 38081,
+    "prize_rank": 116,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.297,
+      "contribution": 0.6178,
+      "detail": "หลักที่ 2→3: 0→5 พบ 15.9% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "time_window",
+      "scope": "prize",
+      "z": 2.449,
+      "contribution": 0.4939,
+      "detail": "ช่วงล่าสุด หลักที่ 2 เป็น 0 บ่อยกว่าระยะยาว (13.5% เทียบ 9.9%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.703,
+      "contribution": 0.458,
+      "detail": "หลักที่ 6 เป็น 4: พบ 11.91% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "100011",
+    "rank": 7,
+    "global_score": 72.343,
+    "prize_score": 89.093,
+    "hybrid_score": 97.662,
+    "global_z": 2.0333,
+    "prize_z": 3.1668,
+    "hybrid_z": 2.8268,
+    "global_rank": 25402,
+    "prize_rank": 208,
+    "contributions": [
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.943,
+      "contribution": 0.5937,
+      "detail": "รูปแบบ \"ตอง 2 ชุด\": กลุ่มนี้พบ 3.1% (ถ้าสุ่ม 2.4%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 1.86,
+      "contribution": 0.5002,
+      "detail": "มีเลข 1 ซึ่งพบ 10.55% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.796,
+      "contribution": 0.4831,
+      "detail": "หลักที่ 5→6: 1→1 พบ 14.2% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "100070",
+    "rank": 8,
+    "global_score": 88.08,
+    "prize_score": 82.389,
+    "hybrid_score": 97.601,
+    "global_z": 3.4395,
+    "prize_z": 2.5582,
+    "hybrid_z": 2.8226,
+    "global_rank": 357,
+    "prize_rank": 2602,
+    "contributions": [
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 3.435,
+      "contribution": 0.6928,
+      "detail": "รูปแบบ \"ซ้ำ 4 ตัว\": กลุ่มนี้พบ 3.1% (ถ้าสุ่ม 2.4%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.37,
+      "contribution": 0.3685,
+      "detail": "หลักที่ 1→2: 1→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "time_window",
+      "scope": "prize",
+      "z": 1.68,
+      "contribution": 0.3389,
+      "detail": "ช่วงล่าสุด หลักที่ 2 เป็น 0 บ่อยกว่าระยะยาว (13.5% เทียบ 9.9%)"
+     }
+    ]
+   },
+   {
+    "number": "100604",
+    "rank": 9,
+    "global_score": 77.783,
+    "prize_score": 86.175,
+    "hybrid_score": 97.08,
+    "global_z": 2.5194,
+    "prize_z": 2.9019,
+    "hybrid_z": 2.7871,
+    "global_rank": 7694,
+    "prize_rank": 684,
+    "contributions": [
+     {
+      "group": "time_window",
+      "scope": "prize",
+      "z": 2.705,
+      "contribution": 0.5455,
+      "detail": "ช่วงล่าสุด หลักที่ 2 เป็น 0 บ่อยกว่าระยะยาว (13.5% เทียบ 9.9%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.942,
+      "contribution": 0.5222,
+      "detail": "หลักที่ 6 เป็น 4: พบ 11.91% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.769,
+      "contribution": 0.4757,
+      "detail": "หลักที่ 1→2: 1→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "100377",
+    "rank": 10,
+    "global_score": 57.264,
+    "prize_score": 94.518,
+    "hybrid_score": 96.789,
+    "global_z": 0.6859,
+    "prize_z": 3.6593,
+    "hybrid_z": 2.7673,
+    "global_rank": 243630,
+    "prize_rank": 23,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.334,
+      "contribution": 0.8967,
+      "detail": "หลักที่ 4→5: 3→7 พบ 16.5% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.299,
+      "contribution": 0.6182,
+      "detail": "หลักที่ 6 เป็น 7: พบ 12.72% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.224,
+      "contribution": 0.4486,
+      "detail": "3 หลักแรก 100 เคยพบ 5 ครั้ง, 3 หลักท้าย 377 เคยพบ 4 ครั้ง"
+     }
+    ]
+   },
+   {
+    "number": "100504",
+    "rank": 11,
+    "global_score": 74.653,
+    "prize_score": 87.147,
+    "hybrid_score": 96.756,
+    "global_z": 2.2397,
+    "prize_z": 2.9902,
+    "hybrid_z": 2.765,
+    "global_rank": 15832,
+    "prize_rank": 456,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.982,
+      "contribution": 0.5331,
+      "detail": "หลักที่ 6 เป็น 4: พบ 11.91% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.753,
+      "contribution": 0.4716,
+      "detail": "หลักที่ 1→2: 1→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 1.513,
+      "contribution": 0.4068,
+      "detail": "มีเลข 1 ซึ่งพบ 10.55% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "100006",
+    "rank": 12,
+    "global_score": 87.765,
+    "prize_score": 81.572,
+    "hybrid_score": 96.715,
+    "global_z": 3.4113,
+    "prize_z": 2.4841,
+    "hybrid_z": 2.7623,
+    "global_rank": 413,
+    "prize_rank": 3417,
+    "contributions": [
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.943,
+      "contribution": 0.5936,
+      "detail": "รูปแบบ \"ซ้ำ 4 ตัว\": กลุ่มนี้พบ 3.1% (ถ้าสุ่ม 2.4%)"
+     },
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.505,
+      "contribution": 0.378,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.283,
+      "contribution": 0.3452,
+      "detail": "หลักที่ 1→2: 1→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "100661",
+    "rank": 13,
+    "global_score": 76.364,
+    "prize_score": 86.298,
+    "hybrid_score": 96.637,
+    "global_z": 2.3926,
+    "prize_z": 2.913,
+    "hybrid_z": 2.7569,
+    "global_rank": 10840,
+    "prize_rank": 648,
+    "contributions": [
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 3.038,
+      "contribution": 0.6128,
+      "detail": "รูปแบบ \"ซ้ำ 3 คู่\": กลุ่มนี้พบ 3.1% (ถ้าสุ่ม 2.4%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 1.72,
+      "contribution": 0.4627,
+      "detail": "มีเลข 1 ซึ่งพบ 10.55% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.391,
+      "contribution": 0.374,
+      "detail": "หลักที่ 1→2: 1→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "100700",
+    "rank": 14,
+    "global_score": 83.255,
+    "prize_score": 83.384,
+    "hybrid_score": 96.631,
+    "global_z": 3.0083,
+    "prize_z": 2.6486,
+    "hybrid_z": 2.7565,
+    "global_rank": 1778,
+    "prize_rank": 1845,
+    "contributions": [
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 3.181,
+      "contribution": 0.6416,
+      "detail": "รูปแบบ \"ซ้ำ 4 ตัว\": กลุ่มนี้พบ 3.1% (ถ้าสุ่ม 2.4%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.579,
+      "contribution": 0.4245,
+      "detail": "หลักที่ 4→5: 7→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "time_window",
+      "scope": "prize",
+      "z": 1.706,
+      "contribution": 0.3442,
+      "detail": "ช่วงล่าสุด หลักที่ 2 เป็น 0 บ่อยกว่าระยะยาว (13.5% เทียบ 9.9%)"
+     }
+    ]
+   },
+   {
+    "number": "811411",
+    "rank": 15,
+    "global_score": 44.254,
+    "prize_score": 99.749,
+    "hybrid_score": 96.549,
+    "global_z": -0.4765,
+    "prize_z": 4.1341,
+    "hybrid_z": 2.7509,
+    "global_rank": 672516,
+    "prize_rank": 3,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.248,
+      "contribution": 0.8734,
+      "detail": "หลักที่ 1→2: 8→1 พบ 15.1% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 3.225,
+      "contribution": 0.6505,
+      "detail": "รูปแบบ \"ซ้ำ 4 ตัว\": กลุ่มนี้พบ 3.1% (ถ้าสุ่ม 2.4%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 1.911,
+      "contribution": 0.514,
+      "detail": "มีเลข 1 ซึ่งพบ 10.55% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "100514",
+    "rank": 16,
+    "global_score": 59.824,
+    "prize_score": 93.122,
+    "hybrid_score": 96.494,
+    "global_z": 0.9147,
+    "prize_z": 3.5326,
+    "hybrid_z": 2.7472,
+    "global_rank": 181462,
+    "prize_rank": 42,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 1.989,
+      "contribution": 0.5348,
+      "detail": "มีเลข 1 ซึ่งพบ 10.55% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.904,
+      "contribution": 0.5122,
+      "detail": "หลักที่ 6 เป็น 4: พบ 11.91% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.431,
+      "contribution": 0.4904,
+      "detail": "3 หลักแรก 100 เคยพบ 5 ครั้ง, 3 หลักท้าย 514 เคยพบ 2 ครั้ง"
+     }
+    ]
+   },
+   {
+    "number": "100304",
+    "rank": 17,
+    "global_score": 81.961,
+    "prize_score": 83.523,
+    "hybrid_score": 96.251,
+    "global_z": 2.8927,
+    "prize_z": 2.6612,
+    "hybrid_z": 2.7307,
+    "global_rank": 2541,
+    "prize_rank": 1756,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.253,
+      "contribution": 0.606,
+      "detail": "หลักที่ 6 เป็น 4: พบ 11.91% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.474,
+      "contribution": 0.3965,
+      "detail": "หลักที่ 1→2: 1→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "time_window",
+      "scope": "prize",
+      "z": 1.823,
+      "contribution": 0.3678,
+      "detail": "ช่วงล่าสุด หลักที่ 2 เป็น 0 บ่อยกว่าระยะยาว (13.5% เทียบ 9.9%)"
+     }
+    ]
+   },
+   {
+    "number": "000704",
+    "rank": 18,
+    "global_score": 81.625,
+    "prize_score": 83.588,
+    "hybrid_score": 96.18,
+    "global_z": 2.8627,
+    "prize_z": 2.6671,
+    "hybrid_z": 2.7258,
+    "global_rank": 2810,
+    "prize_rank": 1718,
+    "contributions": [
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.668,
+      "contribution": 0.5381,
+      "detail": "รูปแบบ \"ซ้ำ 4 ตัว\": กลุ่มนี้พบ 3.1% (ถ้าสุ่ม 2.4%)"
+     },
+     {
+      "group": "time_window",
+      "scope": "prize",
+      "z": 2.004,
+      "contribution": 0.4042,
+      "detail": "ช่วงล่าสุด หลักที่ 2 เป็น 0 บ่อยกว่าระยะยาว (13.5% เทียบ 9.9%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.395,
+      "contribution": 0.3751,
+      "detail": "หลักที่ 4→5: 7→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "100600",
+    "rank": 19,
+    "global_score": 84.633,
+    "prize_score": 82.315,
+    "hybrid_score": 96.176,
+    "global_z": 3.1315,
+    "prize_z": 2.5515,
+    "hybrid_z": 2.7255,
+    "global_rank": 1188,
+    "prize_rank": 2652,
+    "contributions": [
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.552,
+      "contribution": 0.5148,
+      "detail": "รูปแบบ \"ซ้ำ 4 ตัว\": กลุ่มนี้พบ 3.1% (ถ้าสุ่ม 2.4%)"
+     },
+     {
+      "group": "time_window",
+      "scope": "prize",
+      "z": 2.154,
+      "contribution": 0.4344,
+      "detail": "ช่วงล่าสุด หลักที่ 2 เป็น 0 บ่อยกว่าระยะยาว (13.5% เทียบ 9.9%)"
+     },
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.505,
+      "contribution": 0.378,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "100664",
+    "rank": 20,
+    "global_score": 76.247,
+    "prize_score": 85.793,
+    "hybrid_score": 96.12,
+    "global_z": 2.3821,
+    "prize_z": 2.8672,
+    "hybrid_z": 2.7217,
+    "global_rank": 11147,
+    "prize_rank": 785,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.824,
+      "contribution": 0.4906,
+      "detail": "หลักที่ 6 เป็น 4: พบ 11.91% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.663,
+      "contribution": 0.4473,
+      "detail": "หลักที่ 1→2: 1→0 พบ 12.9% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "time_window",
+      "scope": "prize",
+      "z": 2.163,
+      "contribution": 0.4362,
+      "detail": "ช่วงล่าสุด หลักที่ 2 เป็น 0 บ่อยกว่าระยะยาว (13.5% เทียบ 9.9%)"
+     }
+    ]
+   }
+  ],
+  "second": [
+   {
+    "number": "226200",
+    "rank": 1,
+    "global_score": 100.0,
+    "prize_score": 83.099,
+    "hybrid_score": 100.0,
+    "global_z": 4.5046,
+    "prize_z": 2.6886,
+    "hybrid_z": 3.9598,
+    "global_rank": 1,
+    "prize_rank": 3928,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.79,
+      "contribution": 0.9537,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.599,
+      "contribution": 0.9058,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.945,
+      "contribution": 0.7412,
+      "detail": "หลักที่ 2→3: 2→6 พบ 10.6% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200902",
+    "rank": 2,
+    "global_score": 97.275,
+    "prize_score": 88.604,
+    "hybrid_score": 99.663,
+    "global_z": 4.2611,
+    "prize_z": 3.1759,
+    "hybrid_z": 3.9355,
+    "global_rank": 4,
+    "prize_rank": 777,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.576,
+      "contribution": 0.9,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.351,
+      "contribution": 0.8432,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.509,
+      "contribution": 0.6313,
+      "detail": "หลักที่ 2→3: 0→0 พบ 10.5% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200802",
+    "rank": 3,
+    "global_score": 96.406,
+    "prize_score": 89.915,
+    "hybrid_score": 99.392,
+    "global_z": 4.1834,
+    "prize_z": 3.2919,
+    "hybrid_z": 3.9159,
+    "global_rank": 5,
+    "prize_rank": 494,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.639,
+      "contribution": 0.9159,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.437,
+      "contribution": 0.8648,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.667,
+      "contribution": 0.6712,
+      "detail": "หลักที่ 4→5: 8→0 พบ 10.7% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "220902",
+    "rank": 4,
+    "global_score": 95.691,
+    "prize_score": 90.826,
+    "hybrid_score": 99.107,
+    "global_z": 4.1195,
+    "prize_z": 3.3725,
+    "hybrid_z": 3.8954,
+    "global_rank": 8,
+    "prize_rank": 367,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.519,
+      "contribution": 0.8855,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.202,
+      "contribution": 0.8059,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.724,
+      "contribution": 0.6855,
+      "detail": "หลักที่ 5→6: 0→2 พบ 10.5% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200002",
+    "rank": 5,
+    "global_score": 93.852,
+    "prize_score": 93.584,
+    "hybrid_score": 98.526,
+    "global_z": 3.9552,
+    "prize_z": 3.6166,
+    "hybrid_z": 3.8536,
+    "global_rank": 26,
+    "prize_rank": 114,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 4.595,
+      "contribution": 1.1564,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.889,
+      "contribution": 0.9787,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 1.622,
+      "contribution": 0.4081,
+      "detail": "หลักที่ 2→3: 0→0 พบ 10.5% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "000002",
+    "rank": 6,
+    "global_score": 92.998,
+    "prize_score": 94.771,
+    "hybrid_score": 98.223,
+    "global_z": 3.8789,
+    "prize_z": 3.7217,
+    "hybrid_z": 3.8317,
+    "global_rank": 41,
+    "prize_rank": 75,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 4.969,
+      "contribution": 1.2505,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 2.962,
+      "contribution": 0.7454,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 1.788,
+      "contribution": 0.4501,
+      "detail": "หลักที่ 2→3: 0→0 พบ 10.5% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "220002",
+    "rank": 7,
+    "global_score": 92.33,
+    "prize_score": 95.965,
+    "hybrid_score": 98.083,
+    "global_z": 3.8192,
+    "prize_z": 3.8274,
+    "hybrid_z": 3.8217,
+    "global_rank": 56,
+    "prize_rank": 36,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 4.221,
+      "contribution": 1.0623,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 4.057,
+      "contribution": 1.021,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 1.837,
+      "contribution": 0.4623,
+      "detail": "หลักที่ 5→6: 0→2 พบ 10.5% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "800202",
+    "rank": 8,
+    "global_score": 94.144,
+    "prize_score": 91.451,
+    "hybrid_score": 97.994,
+    "global_z": 3.9813,
+    "prize_z": 3.4278,
+    "hybrid_z": 3.8152,
+    "global_rank": 21,
+    "prize_rank": 298,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.639,
+      "contribution": 0.9159,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.635,
+      "contribution": 0.6631,
+      "detail": "หลักที่ 2→3: 0→0 พบ 10.5% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 2.3,
+      "contribution": 0.5789,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "800002",
+    "rank": 9,
+    "global_score": 92.297,
+    "prize_score": 95.112,
+    "hybrid_score": 97.74,
+    "global_z": 3.8163,
+    "prize_z": 3.7518,
+    "hybrid_z": 3.7969,
+    "global_rank": 57,
+    "prize_rank": 59,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 4.013,
+      "contribution": 1.01,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.026,
+      "contribution": 0.7615,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.133,
+      "contribution": 0.5367,
+      "detail": "หลักที่ 2→3: 0→0 พบ 10.5% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "000902",
+    "rank": 10,
+    "global_score": 93.418,
+    "prize_score": 90.766,
+    "hybrid_score": 97.112,
+    "global_z": 3.9165,
+    "prize_z": 3.3672,
+    "hybrid_z": 3.7517,
+    "global_rank": 30,
+    "prize_rank": 375,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.95,
+      "contribution": 0.9941,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.675,
+      "contribution": 0.6732,
+      "detail": "หลักที่ 2→3: 0→0 พบ 10.5% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 2.424,
+      "contribution": 0.6099,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "220006",
+    "rank": 11,
+    "global_score": 94.418,
+    "prize_score": 88.314,
+    "hybrid_score": 97.076,
+    "global_z": 4.0058,
+    "prize_z": 3.1502,
+    "hybrid_z": 3.7491,
+    "global_rank": 20,
+    "prize_rank": 840,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.973,
+      "contribution": 0.9999,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.919,
+      "contribution": 0.9862,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "global",
+      "z": 2.638,
+      "contribution": 0.4979,
+      "detail": "3 หลักแรก 220 เคยพบ 140 ครั้ง, 3 หลักท้าย 006 เคยพบ 118 ครั้ง"
+     }
+    ]
+   },
+   {
+    "number": "226002",
+    "rank": 12,
+    "global_score": 94.441,
+    "prize_score": 88.144,
+    "hybrid_score": 97.033,
+    "global_z": 4.0079,
+    "prize_z": 3.1351,
+    "hybrid_z": 3.746,
+    "global_rank": 19,
+    "prize_rank": 898,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 4.459,
+      "contribution": 1.1222,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.599,
+      "contribution": 0.9058,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.13,
+      "contribution": 0.536,
+      "detail": "หลักที่ 2→3: 2→6 พบ 10.6% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "000802",
+    "rank": 13,
+    "global_score": 92.549,
+    "prize_score": 92.077,
+    "hybrid_score": 96.84,
+    "global_z": 3.8388,
+    "prize_z": 3.4833,
+    "hybrid_z": 3.7321,
+    "global_rank": 50,
+    "prize_rank": 235,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 4.013,
+      "contribution": 1.01,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.834,
+      "contribution": 0.7131,
+      "detail": "หลักที่ 4→5: 8→0 พบ 10.7% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 2.51,
+      "contribution": 0.6315,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "206200",
+    "rank": 14,
+    "global_score": 98.296,
+    "prize_score": 78.275,
+    "hybrid_score": 96.743,
+    "global_z": 4.3523,
+    "prize_z": 2.2617,
+    "hybrid_z": 3.7251,
+    "global_rank": 2,
+    "prize_rank": 12852,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.973,
+      "contribution": 0.9999,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.622,
+      "contribution": 0.9114,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "global",
+      "z": 2.092,
+      "contribution": 0.3949,
+      "detail": "รูปแบบ \"ตอง + คู่\": กลุ่มนี้พบ 4.4% (ถ้าสุ่ม 4.3%)"
+     }
+    ]
+   },
+   {
+    "number": "206202",
+    "rank": 15,
+    "global_score": 96.133,
+    "prize_score": 83.344,
+    "hybrid_score": 96.733,
+    "global_z": 4.1591,
+    "prize_z": 2.7103,
+    "hybrid_z": 3.7244,
+    "global_rank": 6,
+    "prize_rank": 3681,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.599,
+      "contribution": 0.9058,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.566,
+      "contribution": 0.8974,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.249,
+      "contribution": 0.566,
+      "detail": "หลักที่ 4→5: 2→0 พบ 10.5% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200702",
+    "rank": 16,
+    "global_score": 90.879,
+    "prize_score": 95.623,
+    "hybrid_score": 96.697,
+    "global_z": 3.6896,
+    "prize_z": 3.7971,
+    "hybrid_z": 3.7218,
+    "global_rank": 106,
+    "prize_rank": 44,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.195,
+      "contribution": 0.8039,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 2.767,
+      "contribution": 0.6964,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.396,
+      "contribution": 0.603,
+      "detail": "หลักที่ 4→5: 7→0 พบ 10.6% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "260002",
+    "rank": 17,
+    "global_score": 92.181,
+    "prize_score": 92.474,
+    "hybrid_score": 96.667,
+    "global_z": 3.8059,
+    "prize_z": 3.5183,
+    "hybrid_z": 3.7196,
+    "global_rank": 59,
+    "prize_rank": 193,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 4.068,
+      "contribution": 1.0238,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 3.973,
+      "contribution": 0.9999,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 1.202,
+      "contribution": 0.3025,
+      "detail": "หลักที่ 5→6: 0→2 พบ 10.5% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200000",
+    "rank": 18,
+    "global_score": 93.986,
+    "prize_score": 88.063,
+    "hybrid_score": 96.608,
+    "global_z": 3.9672,
+    "prize_z": 3.1279,
+    "hybrid_z": 3.7154,
+    "global_rank": 24,
+    "prize_rank": 929,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 4.969,
+      "contribution": 1.2505,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.945,
+      "contribution": 0.9927,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.345,
+      "contribution": 0.3689,
+      "detail": "มีเลข 2 ซึ่งพบ 10.50% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200200",
+    "rank": 19,
+    "global_score": 94.858,
+    "prize_score": 85.829,
+    "hybrid_score": 96.542,
+    "global_z": 4.0451,
+    "prize_z": 2.9302,
+    "hybrid_z": 3.7106,
+    "global_rank": 12,
+    "prize_rank": 1834,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 4.595,
+      "contribution": 1.1564,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.219,
+      "contribution": 0.8102,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.449,
+      "contribution": 0.3804,
+      "detail": "มีเลข 2 ซึ่งพบ 10.50% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200202",
+    "rank": 20,
+    "global_score": 92.695,
+    "prize_score": 90.897,
+    "hybrid_score": 96.532,
+    "global_z": 3.8518,
+    "prize_z": 3.3788,
+    "hybrid_z": 3.7099,
+    "global_rank": 48,
+    "prize_rank": 358,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "global",
+      "z": 4.221,
+      "contribution": 1.0623,
+      "detail": "มีเลข 0 ซึ่งพบ 10.13% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "global",
+      "z": 3.164,
+      "contribution": 0.7961,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.30% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "global",
+      "z": 2.124,
+      "contribution": 0.5345,
+      "detail": "หลักที่ 2→3: 0→0 พบ 10.5% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   }
+  ],
+  "third": [
+   {
+    "number": "355650",
+    "rank": 1,
+    "global_score": 52.844,
+    "prize_score": 98.66,
+    "hybrid_score": 100.0,
+    "global_z": 0.291,
+    "prize_z": 4.4348,
+    "hybrid_z": 3.606,
+    "global_rank": 375754,
+    "prize_rank": 8,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.14,
+      "contribution": 1.0004,
+      "detail": "หลักที่ 4→5: 6→5 พบ 12.6% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.998,
+      "contribution": 0.9551,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.267,
+      "contribution": 0.7223,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "055650",
+    "rank": 2,
+    "global_score": 61.572,
+    "prize_score": 96.357,
+    "hybrid_score": 99.957,
+    "global_z": 1.0709,
+    "prize_z": 4.236,
+    "hybrid_z": 3.603,
+    "global_rank": 145273,
+    "prize_rank": 26,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.227,
+      "contribution": 1.0281,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.764,
+      "contribution": 0.8806,
+      "detail": "หลักที่ 4→5: 6→5 พบ 12.6% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.398,
+      "contribution": 0.764,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "056550",
+    "rank": 3,
+    "global_score": 74.609,
+    "prize_score": 92.934,
+    "hybrid_score": 99.909,
+    "global_z": 2.2358,
+    "prize_z": 3.9406,
+    "hybrid_z": 3.5996,
+    "global_rank": 16009,
+    "prize_rank": 99,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.227,
+      "contribution": 1.0281,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.747,
+      "contribution": 0.8752,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.513,
+      "contribution": 0.8006,
+      "detail": "หลักที่ 3→4: 6→5 พบ 11.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "387558",
+    "rank": 4,
+    "global_score": 47.642,
+    "prize_score": 99.594,
+    "hybrid_score": 99.593,
+    "global_z": -0.1739,
+    "prize_z": 4.5154,
+    "hybrid_z": 3.5775,
+    "global_rank": 556280,
+    "prize_rank": 3,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 4.083,
+      "contribution": 1.301,
+      "detail": "หลักที่ 3→4: 7→5 พบ 13.4% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.004,
+      "contribution": 0.9572,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 1.977,
+      "contribution": 0.6298,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "087550",
+    "rank": 5,
+    "global_score": 62.194,
+    "prize_score": 95.242,
+    "hybrid_score": 99.017,
+    "global_z": 1.1265,
+    "prize_z": 4.1398,
+    "hybrid_z": 3.5372,
+    "global_rank": 133686,
+    "prize_rank": 41,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.177,
+      "contribution": 1.0121,
+      "detail": "หลักที่ 3→4: 7→5 พบ 13.4% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.68,
+      "contribution": 0.8537,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.391,
+      "contribution": 0.7618,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "055658",
+    "rank": 6,
+    "global_score": 45.93,
+    "prize_score": 99.219,
+    "hybrid_score": 98.788,
+    "global_z": -0.3268,
+    "prize_z": 4.483,
+    "hybrid_z": 3.5211,
+    "global_rank": 616121,
+    "prize_rank": 4,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.143,
+      "contribution": 1.0013,
+      "detail": "หลักที่ 4→5: 6→5 พบ 12.6% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.042,
+      "contribution": 0.9692,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.854,
+      "contribution": 0.9093,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "056551",
+    "rank": 7,
+    "global_score": 58.575,
+    "prize_score": 95.689,
+    "hybrid_score": 98.535,
+    "global_z": 0.8031,
+    "prize_z": 4.1784,
+    "hybrid_z": 3.5033,
+    "global_rank": 210319,
+    "prize_rank": 35,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.186,
+      "contribution": 1.0151,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.535,
+      "contribution": 0.8075,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.513,
+      "contribution": 0.8006,
+      "detail": "หลักที่ 3→4: 6→5 พบ 11.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "355658",
+    "rank": 8,
+    "global_score": 41.105,
+    "prize_score": 100.0,
+    "hybrid_score": 98.327,
+    "global_z": -0.7579,
+    "prize_z": 4.5504,
+    "hybrid_z": 3.4888,
+    "global_rank": 769767,
+    "prize_rank": 1,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.519,
+      "contribution": 1.1211,
+      "detail": "หลักที่ 4→5: 6→5 พบ 12.6% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.813,
+      "contribution": 0.8961,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.723,
+      "contribution": 0.8675,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "055651",
+    "rank": 9,
+    "global_score": 45.395,
+    "prize_score": 98.885,
+    "hybrid_score": 98.322,
+    "global_z": -0.3746,
+    "prize_z": 4.4542,
+    "hybrid_z": 3.4884,
+    "global_rank": 634449,
+    "prize_rank": 6,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.837,
+      "contribution": 0.904,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.764,
+      "contribution": 0.8806,
+      "detail": "หลักที่ 4→5: 6→5 พบ 12.6% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.535,
+      "contribution": 0.8075,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "056554",
+    "rank": 10,
+    "global_score": 60.112,
+    "prize_score": 94.843,
+    "hybrid_score": 98.092,
+    "global_z": 0.9404,
+    "prize_z": 4.1053,
+    "hybrid_z": 3.4724,
+    "global_rank": 175048,
+    "prize_rank": 45,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.219,
+      "contribution": 1.0257,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.8,
+      "contribution": 0.8922,
+      "detail": "หลักที่ 3→4: 6→5 พบ 11.9% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.499,
+      "contribution": 0.7961,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "387550",
+    "rank": 11,
+    "global_score": 55.413,
+    "prize_score": 95.971,
+    "hybrid_score": 98.006,
+    "global_z": 0.5206,
+    "prize_z": 4.2027,
+    "hybrid_z": 3.4663,
+    "global_rank": 295672,
+    "prize_rank": 33,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.705,
+      "contribution": 1.1803,
+      "detail": "หลักที่ 3→4: 7→5 พบ 13.4% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.549,
+      "contribution": 0.812,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.162,
+      "contribution": 0.6887,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "355655",
+    "rank": 12,
+    "global_score": 40.134,
+    "prize_score": 99.862,
+    "hybrid_score": 97.943,
+    "global_z": -0.8447,
+    "prize_z": 4.5385,
+    "hybrid_z": 3.4619,
+    "global_rank": 796319,
+    "prize_rank": 2,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.728,
+      "contribution": 1.1877,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.936,
+      "contribution": 0.9354,
+      "detail": "หลักที่ 4→5: 6→5 พบ 12.6% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.756,
+      "contribution": 0.5594,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "356550",
+    "rank": 13,
+    "global_score": 62.728,
+    "prize_score": 93.81,
+    "hybrid_score": 97.742,
+    "global_z": 1.1741,
+    "prize_z": 4.0162,
+    "hybrid_z": 3.4478,
+    "global_rank": 124242,
+    "prize_rank": 69,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.998,
+      "contribution": 0.9551,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.889,
+      "contribution": 0.9204,
+      "detail": "หลักที่ 1→2: 3→5 พบ 12.4% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.616,
+      "contribution": 0.8335,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "056558",
+    "rank": 14,
+    "global_score": 60.833,
+    "prize_score": 94.28,
+    "hybrid_score": 97.721,
+    "global_z": 1.0049,
+    "prize_z": 4.0567,
+    "hybrid_z": 3.4464,
+    "global_rank": 159828,
+    "prize_rank": 55,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.203,
+      "contribution": 1.0204,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.042,
+      "contribution": 0.9692,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.892,
+      "contribution": 0.9213,
+      "detail": "หลักที่ 3→4: 6→5 พบ 11.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "067550",
+    "rank": 15,
+    "global_score": 63.511,
+    "prize_score": 93.503,
+    "hybrid_score": 97.639,
+    "global_z": 1.2441,
+    "prize_z": 3.9897,
+    "hybrid_z": 3.4406,
+    "global_rank": 111366,
+    "prize_rank": 86,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.794,
+      "contribution": 0.8903,
+      "detail": "หลักที่ 3→4: 7→5 พบ 13.4% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.541,
+      "contribution": 0.8095,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.263,
+      "contribution": 0.7211,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "055655",
+    "rank": 16,
+    "global_score": 44.537,
+    "prize_score": 98.367,
+    "hybrid_score": 97.592,
+    "global_z": -0.4513,
+    "prize_z": 4.4095,
+    "hybrid_z": 3.4373,
+    "global_rank": 663243,
+    "prize_rank": 9,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.957,
+      "contribution": 1.2607,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.56,
+      "contribution": 0.8156,
+      "detail": "หลักที่ 4→5: 6→5 พบ 12.6% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.887,
+      "contribution": 0.6011,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "387555",
+    "rank": 17,
+    "global_score": 41.921,
+    "prize_score": 98.931,
+    "hybrid_score": 97.481,
+    "global_z": -0.685,
+    "prize_z": 4.4582,
+    "hybrid_z": 3.4295,
+    "global_rank": 746085,
+    "prize_rank": 5,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.501,
+      "contribution": 1.1153,
+      "detail": "หลักที่ 3→4: 7→5 พบ 13.4% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.892,
+      "contribution": 0.9213,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.037,
+      "contribution": 0.649,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "065650",
+    "rank": 18,
+    "global_score": 64.639,
+    "prize_score": 92.997,
+    "hybrid_score": 97.429,
+    "global_z": 1.345,
+    "prize_z": 3.946,
+    "hybrid_z": 3.4258,
+    "global_rank": 94704,
+    "prize_rank": 97,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.462,
+      "contribution": 0.7843,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.385,
+      "contribution": 0.7598,
+      "detail": "หลักที่ 4→5: 6→5 พบ 12.6% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.031,
+      "contribution": 0.647,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "055654",
+    "rank": 19,
+    "global_score": 46.638,
+    "prize_score": 97.649,
+    "hybrid_score": 97.421,
+    "global_z": -0.2635,
+    "prize_z": 4.3475,
+    "hybrid_z": 3.4253,
+    "global_rank": 591510,
+    "prize_rank": 12,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.051,
+      "contribution": 0.9722,
+      "detail": "หลักที่ 4→5: 6→5 พบ 12.6% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.87,
+      "contribution": 0.9145,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.499,
+      "contribution": 0.7961,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "355550",
+    "rank": 20,
+    "global_score": 49.636,
+    "prize_score": 96.871,
+    "hybrid_score": 97.419,
+    "global_z": 0.0044,
+    "prize_z": 4.2804,
+    "hybrid_z": 3.4252,
+    "global_rank": 485830,
+    "prize_rank": 17,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.763,
+      "contribution": 1.1989,
+      "detail": "มีเลข 5 ซึ่งพบ 10.27% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.432,
+      "contribution": 0.7749,
+      "detail": "หลักที่ 5 เป็น 5: พบ 11.08% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.992,
+      "contribution": 0.6347,
+      "detail": "หลักที่ 1→2: 3→5 พบ 12.4% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   }
+  ],
+  "fourth": [
+   {
+    "number": "200002",
+    "rank": 1,
+    "global_score": 93.852,
+    "prize_score": 100.0,
+    "hybrid_score": 100.0,
+    "global_z": 3.9552,
+    "prize_z": 4.1605,
+    "hybrid_z": 4.1194,
+    "global_rank": 26,
+    "prize_rank": 1,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 4.264,
+      "contribution": 1.239,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.2,
+      "contribution": 0.93,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.597,
+      "contribution": 0.7546,
+      "detail": "หลักที่ 5→6: 0→2 พบ 11.1% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200202",
+    "rank": 2,
+    "global_score": 92.695,
+    "prize_score": 98.133,
+    "hybrid_score": 98.215,
+    "global_z": 3.8518,
+    "prize_z": 3.9976,
+    "hybrid_z": 3.9684,
+    "global_rank": 48,
+    "prize_rank": 3,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 4.331,
+      "contribution": 1.2584,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.722,
+      "contribution": 0.791,
+      "detail": "หลักที่ 5→6: 0→2 พบ 11.1% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.708,
+      "contribution": 0.7869,
+      "detail": "หลักที่ 4 เป็น 2: พบ 10.29% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "000002",
+    "rank": 3,
+    "global_score": 92.998,
+    "prize_score": 97.57,
+    "hybrid_score": 97.815,
+    "global_z": 3.8789,
+    "prize_z": 3.9485,
+    "hybrid_z": 3.9346,
+    "global_rank": 41,
+    "prize_rank": 7,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 4.197,
+      "contribution": 1.2195,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.01,
+      "contribution": 0.8748,
+      "detail": "หลักที่ 5→6: 0→2 พบ 11.1% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.411,
+      "contribution": 0.7007,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200000",
+    "rank": 4,
+    "global_score": 93.986,
+    "prize_score": 96.966,
+    "hybrid_score": 97.526,
+    "global_z": 3.9672,
+    "prize_z": 3.8958,
+    "hybrid_z": 3.9101,
+    "global_rank": 24,
+    "prize_rank": 12,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 4.197,
+      "contribution": 1.2195,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.914,
+      "contribution": 0.8469,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.559,
+      "contribution": 0.453,
+      "detail": "หลักที่ 2→3: 0→0 พบ 11.0% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "246202",
+    "rank": 5,
+    "global_score": 90.158,
+    "prize_score": 97.245,
+    "hybrid_score": 96.948,
+    "global_z": 3.6252,
+    "prize_z": 3.9202,
+    "hybrid_z": 3.8612,
+    "global_rank": 145,
+    "prize_rank": 11,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 4.024,
+      "contribution": 1.1694,
+      "detail": "หลักที่ 1→2: 2→4 พบ 11.2% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.507,
+      "contribution": 0.7284,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.869,
+      "contribution": 0.543,
+      "detail": "หลักที่ 4 เป็น 2: พบ 10.29% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "249202",
+    "rank": 6,
+    "global_score": 88.788,
+    "prize_score": 97.524,
+    "hybrid_score": 96.888,
+    "global_z": 3.5028,
+    "prize_z": 3.9445,
+    "hybrid_z": 3.8562,
+    "global_rank": 261,
+    "prize_rank": 8,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.671,
+      "contribution": 1.0669,
+      "detail": "หลักที่ 1→2: 2→4 พบ 11.2% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.132,
+      "contribution": 0.9101,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.339,
+      "contribution": 0.5097,
+      "detail": "คู่ติดกัน 24 พบ 1.05% (ถ้าสุ่ม 1%)"
+     }
+    ]
+   },
+   {
+    "number": "249002",
+    "rank": 7,
+    "global_score": 85.05,
+    "prize_score": 98.204,
+    "hybrid_score": 96.659,
+    "global_z": 3.1687,
+    "prize_z": 4.0038,
+    "hybrid_z": 3.8368,
+    "global_rank": 1048,
+    "prize_rank": 2,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.541,
+      "contribution": 1.029,
+      "detail": "หลักที่ 1→2: 2→4 พบ 11.2% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.065,
+      "contribution": 0.8906,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.894,
+      "contribution": 0.5503,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200200",
+    "rank": 8,
+    "global_score": 94.858,
+    "prize_score": 95.452,
+    "hybrid_score": 96.462,
+    "global_z": 4.0451,
+    "prize_z": 3.7638,
+    "hybrid_z": 3.8201,
+    "global_rank": 12,
+    "prize_rank": 29,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 4.264,
+      "contribution": 1.239,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.422,
+      "contribution": 0.7038,
+      "detail": "หลักที่ 4 เป็น 2: พบ 10.29% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.684,
+      "contribution": 0.4893,
+      "detail": "หลักที่ 2→3: 0→0 พบ 11.0% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200020",
+    "rank": 9,
+    "global_score": 88.942,
+    "prize_score": 96.752,
+    "hybrid_score": 96.284,
+    "global_z": 3.5165,
+    "prize_z": 3.8772,
+    "hybrid_z": 3.8051,
+    "global_rank": 248,
+    "prize_rank": 14,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 4.264,
+      "contribution": 1.239,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.885,
+      "contribution": 0.8383,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.823,
+      "contribution": 0.5298,
+      "detail": "หลักที่ 2→3: 0→0 พบ 11.0% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "400002",
+    "rank": 10,
+    "global_score": 90.994,
+    "prize_score": 96.089,
+    "hybrid_score": 96.171,
+    "global_z": 3.6998,
+    "prize_z": 3.8194,
+    "hybrid_z": 3.7955,
+    "global_rank": 102,
+    "prize_rank": 18,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.471,
+      "contribution": 1.0088,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.098,
+      "contribution": 0.9001,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.771,
+      "contribution": 0.8051,
+      "detail": "หลักที่ 5→6: 0→2 พบ 11.1% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "249000",
+    "rank": 11,
+    "global_score": 84.666,
+    "prize_score": 97.639,
+    "hybrid_score": 96.112,
+    "global_z": 3.1344,
+    "prize_z": 3.9545,
+    "hybrid_z": 3.7905,
+    "global_rank": 1172,
+    "prize_rank": 6,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.998,
+      "contribution": 0.8712,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.503,
+      "contribution": 0.7273,
+      "detail": "หลักที่ 1→2: 2→4 พบ 11.2% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.485,
+      "contribution": 0.5417,
+      "detail": "คู่ติดกัน 00 พบ 1.07% (ถ้าสุ่ม 1%)"
+     }
+    ]
+   },
+   {
+    "number": "000202",
+    "rank": 12,
+    "global_score": 91.842,
+    "prize_score": 95.703,
+    "hybrid_score": 96.031,
+    "global_z": 3.7756,
+    "prize_z": 3.7857,
+    "hybrid_z": 3.7837,
+    "global_rank": 71,
+    "prize_rank": 21,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 4.264,
+      "contribution": 1.239,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.135,
+      "contribution": 0.9111,
+      "detail": "หลักที่ 5→6: 0→2 พบ 11.1% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.919,
+      "contribution": 0.5576,
+      "detail": "หลักที่ 4 เป็น 2: พบ 10.29% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200090",
+    "rank": 13,
+    "global_score": 86.944,
+    "prize_score": 96.83,
+    "hybrid_score": 95.926,
+    "global_z": 3.338,
+    "prize_z": 3.884,
+    "hybrid_z": 3.7748,
+    "global_rank": 557,
+    "prize_rank": 13,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.723,
+      "contribution": 1.082,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.64,
+      "contribution": 0.7671,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.223,
+      "contribution": 0.6459,
+      "detail": "หลักที่ 2→3: 0→0 พบ 11.0% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200022",
+    "rank": 14,
+    "global_score": 87.459,
+    "prize_score": 96.199,
+    "hybrid_score": 95.515,
+    "global_z": 3.384,
+    "prize_z": 3.829,
+    "hybrid_z": 3.74,
+    "global_rank": 459,
+    "prize_rank": 16,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 4.331,
+      "contribution": 1.2584,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.171,
+      "contribution": 0.9214,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.798,
+      "contribution": 0.5225,
+      "detail": "หลักที่ 2→3: 0→0 พบ 11.0% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "249200",
+    "rank": 15,
+    "global_score": 93.332,
+    "prize_score": 94.586,
+    "hybrid_score": 95.424,
+    "global_z": 3.9087,
+    "prize_z": 3.6883,
+    "hybrid_z": 3.7323,
+    "global_rank": 33,
+    "prize_rank": 43,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.065,
+      "contribution": 0.8906,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.633,
+      "contribution": 0.7652,
+      "detail": "หลักที่ 1→2: 2→4 พบ 11.2% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.237,
+      "contribution": 0.4876,
+      "detail": "คู่ติดกัน 00 พบ 1.07% (ถ้าสุ่ม 1%)"
+     }
+    ]
+   },
+   {
+    "number": "400092",
+    "rank": 16,
+    "global_score": 81.024,
+    "prize_score": 97.661,
+    "hybrid_score": 95.361,
+    "global_z": 2.809,
+    "prize_z": 3.9565,
+    "hybrid_z": 3.727,
+    "global_rank": 3361,
+    "prize_rank": 5,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.998,
+      "contribution": 0.8712,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.823,
+      "contribution": 0.8203,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.635,
+      "contribution": 0.7658,
+      "detail": "หลักที่ 2→3: 0→0 พบ 11.0% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "000000",
+    "rank": 17,
+    "global_score": 93.132,
+    "prize_score": 94.536,
+    "hybrid_score": 95.341,
+    "global_z": 3.8909,
+    "prize_z": 3.6839,
+    "hybrid_z": 3.7253,
+    "global_rank": 39,
+    "prize_rank": 44,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 4.13,
+      "contribution": 1.2001,
+      "detail": "มีเลข 0 ซึ่งพบ 10.15% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.125,
+      "contribution": 0.6176,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.972,
+      "contribution": 0.5731,
+      "detail": "หลักที่ 2→3: 0→0 พบ 11.0% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "200992",
+    "rank": 18,
+    "global_score": 77.555,
+    "prize_score": 97.941,
+    "hybrid_score": 94.858,
+    "global_z": 2.499,
+    "prize_z": 3.9808,
+    "hybrid_z": 3.6845,
+    "global_rank": 8153,
+    "prize_rank": 4,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.317,
+      "contribution": 0.9638,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 3.12,
+      "contribution": 0.9068,
+      "detail": "หลักที่ 3→4: 0→9 พบ 11.3% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.908,
+      "contribution": 0.5545,
+      "detail": "หลักที่ 1 เป็น 2: พบ 10.27% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "240090",
+    "rank": 19,
+    "global_score": 79.574,
+    "prize_score": 97.418,
+    "hybrid_score": 94.854,
+    "global_z": 2.6794,
+    "prize_z": 3.9352,
+    "hybrid_z": 3.6841,
+    "global_rank": 4961,
+    "prize_rank": 10,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.998,
+      "contribution": 0.8712,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.621,
+      "contribution": 0.7616,
+      "detail": "หลักที่ 1→2: 2→4 พบ 11.2% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.068,
+      "contribution": 0.6008,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "800002",
+    "rank": 20,
+    "global_score": 92.297,
+    "prize_score": 94.092,
+    "hybrid_score": 94.799,
+    "global_z": 3.8163,
+    "prize_z": 3.6452,
+    "hybrid_z": 3.6794,
+    "global_rank": 57,
+    "prize_rank": 61,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.299,
+      "contribution": 0.9586,
+      "detail": "มีเลข 2 ซึ่งพบ 10.16% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.705,
+      "contribution": 0.7859,
+      "detail": "หลักที่ 4 เป็น 0: พบ 10.50% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.645,
+      "contribution": 0.7685,
+      "detail": "หลักที่ 5→6: 0→2 พบ 11.1% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   }
+  ],
+  "fifth": [
+   {
+    "number": "220060",
+    "rank": 1,
+    "global_score": 97.521,
+    "prize_score": 99.25,
+    "hybrid_score": 100.0,
+    "global_z": 4.2831,
+    "prize_z": 3.8632,
+    "hybrid_z": 3.9472,
+    "global_rank": 3,
+    "prize_rank": 4,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.975,
+      "contribution": 0.8545,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.648,
+      "contribution": 0.7605,
+      "detail": "หลักที่ 6 เป็น 0: พบ 10.24% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.379,
+      "contribution": 0.6834,
+      "detail": "หลักที่ 1→2: 2→2 พบ 10.8% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "680060",
+    "rank": 2,
+    "global_score": 88.275,
+    "prize_score": 99.782,
+    "hybrid_score": 98.335,
+    "global_z": 3.4569,
+    "prize_z": 3.9056,
+    "hybrid_z": 3.8159,
+    "global_rank": 324,
+    "prize_rank": 2,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.547,
+      "contribution": 1.0186,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.473,
+      "contribution": 0.7103,
+      "detail": "หลักที่ 1→2: 6→8 พบ 10.8% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.257,
+      "contribution": 0.4861,
+      "detail": "รูปแบบ \"ตอง + คู่\": กลุ่มนี้พบ 4.4% (ถ้าสุ่ม 4.3%)"
+     }
+    ]
+   },
+   {
+    "number": "806060",
+    "rank": 3,
+    "global_score": 90.326,
+    "prize_score": 99.167,
+    "hybrid_score": 98.302,
+    "global_z": 3.6402,
+    "prize_z": 3.8566,
+    "hybrid_z": 3.8133,
+    "global_rank": 136,
+    "prize_rank": 5,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.547,
+      "contribution": 1.0186,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.407,
+      "contribution": 0.6912,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.262,
+      "contribution": 0.4873,
+      "detail": "รูปแบบ \"ตอง + คู่\": กลุ่มนี้พบ 4.4% (ถ้าสุ่ม 4.3%)"
+     }
+    ]
+   },
+   {
+    "number": "226200",
+    "rank": 4,
+    "global_score": 100.0,
+    "prize_score": 96.288,
+    "hybrid_score": 98.165,
+    "global_z": 4.5046,
+    "prize_z": 3.627,
+    "hybrid_z": 3.8025,
+    "global_rank": 1,
+    "prize_rank": 33,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.397,
+      "contribution": 0.9755,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.582,
+      "contribution": 0.7417,
+      "detail": "หลักที่ 2→3: 2→6 พบ 10.9% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.414,
+      "contribution": 0.6932,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "226660",
+    "rank": 5,
+    "global_score": 89.041,
+    "prize_score": 98.735,
+    "hybrid_score": 97.661,
+    "global_z": 3.5254,
+    "prize_z": 3.8221,
+    "hybrid_z": 3.7628,
+    "global_rank": 240,
+    "prize_rank": 8,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.002,
+      "contribution": 0.8623,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.969,
+      "contribution": 0.8527,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.4,
+      "contribution": 0.6893,
+      "detail": "หลักที่ 2→3: 2→6 พบ 10.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "266060",
+    "rank": 6,
+    "global_score": 89.963,
+    "prize_score": 98.402,
+    "hybrid_score": 97.601,
+    "global_z": 3.6077,
+    "prize_z": 3.7956,
+    "hybrid_z": 3.758,
+    "global_rank": 165,
+    "prize_rank": 11,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.53,
+      "contribution": 1.0139,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.528,
+      "contribution": 1.0133,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 1.902,
+      "contribution": 0.4096,
+      "detail": "รูปแบบ \"ตอง + คู่\": กลุ่มนี้พบ 4.4% (ถ้าสุ่ม 4.3%)"
+     }
+    ]
+   },
+   {
+    "number": "686060",
+    "rank": 7,
+    "global_score": 83.812,
+    "prize_score": 100.0,
+    "hybrid_score": 97.5,
+    "global_z": 3.0581,
+    "prize_z": 3.923,
+    "hybrid_z": 3.75,
+    "global_rank": 1496,
+    "prize_rank": 1,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.544,
+      "contribution": 1.0177,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.329,
+      "contribution": 0.6689,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.96,
+      "contribution": 0.563,
+      "detail": "หลักที่ 1→2: 6→8 พบ 10.8% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "220800",
+    "rank": 8,
+    "global_score": 94.478,
+    "prize_score": 96.496,
+    "hybrid_score": 97.082,
+    "global_z": 4.0112,
+    "prize_z": 3.6436,
+    "hybrid_z": 3.7171,
+    "global_rank": 18,
+    "prize_rank": 29,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.55,
+      "contribution": 1.0195,
+      "detail": "หลักที่ 5 เป็น 0: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.43,
+      "contribution": 0.6979,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.247,
+      "contribution": 0.6452,
+      "detail": "หลักที่ 4→5: 8→0 พบ 10.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "626060",
+    "rank": 9,
+    "global_score": 89.408,
+    "prize_score": 97.432,
+    "hybrid_score": 96.69,
+    "global_z": 3.5582,
+    "prize_z": 3.7182,
+    "hybrid_z": 3.6862,
+    "global_rank": 202,
+    "prize_rank": 16,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.53,
+      "contribution": 1.0139,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.988,
+      "contribution": 0.8582,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 1.951,
+      "contribution": 0.4202,
+      "detail": "รูปแบบ \"ตอง + คู่\": กลุ่มนี้พบ 4.4% (ถ้าสุ่ม 4.3%)"
+     }
+    ]
+   },
+   {
+    "number": "806660",
+    "rank": 10,
+    "global_score": 84.141,
+    "prize_score": 98.542,
+    "hybrid_score": 96.394,
+    "global_z": 3.0875,
+    "prize_z": 3.8067,
+    "hybrid_z": 3.6629,
+    "global_rank": 1367,
+    "prize_rank": 9,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.544,
+      "contribution": 1.0177,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 1.924,
+      "contribution": 0.5524,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.418,
+      "contribution": 0.5209,
+      "detail": "รูปแบบ \"ตอง + คู่\": กลุ่มนี้พบ 4.4% (ถ้าสุ่ม 4.3%)"
+     }
+    ]
+   },
+   {
+    "number": "680660",
+    "rank": 11,
+    "global_score": 81.616,
+    "prize_score": 98.959,
+    "hybrid_score": 96.159,
+    "global_z": 2.8619,
+    "prize_z": 3.84,
+    "hybrid_z": 3.6443,
+    "global_rank": 2820,
+    "prize_rank": 6,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.544,
+      "contribution": 1.0177,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.361,
+      "contribution": 0.6781,
+      "detail": "หลักที่ 1→2: 6→8 พบ 10.8% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.436,
+      "contribution": 0.5247,
+      "detail": "รูปแบบ \"ตอง + คู่\": กลุ่มนี้พบ 4.4% (ถ้าสุ่ม 4.3%)"
+     }
+    ]
+   },
+   {
+    "number": "220080",
+    "rank": 12,
+    "global_score": 88.252,
+    "prize_score": 97.081,
+    "hybrid_score": 96.143,
+    "global_z": 3.4548,
+    "prize_z": 3.6902,
+    "hybrid_z": 3.6431,
+    "global_rank": 327,
+    "prize_rank": 21,
+    "contributions": [
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.879,
+      "contribution": 0.8269,
+      "detail": "หลักที่ 1→2: 2→2 พบ 10.8% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.473,
+      "contribution": 0.7102,
+      "detail": "หลักที่ 6 เป็น 0: พบ 10.24% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.43,
+      "contribution": 0.6979,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "666800",
+    "rank": 13,
+    "global_score": 79.528,
+    "prize_score": 99.494,
+    "hybrid_score": 96.119,
+    "global_z": 2.6754,
+    "prize_z": 3.8826,
+    "hybrid_z": 3.6412,
+    "global_rank": 5015,
+    "prize_rank": 3,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.932,
+      "contribution": 1.1294,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.544,
+      "contribution": 1.0177,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 1.412,
+      "contribution": 0.4054,
+      "detail": "หลักที่ 4→5: 8→0 พบ 10.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "466060",
+    "rank": 14,
+    "global_score": 87.22,
+    "prize_score": 97.303,
+    "hybrid_score": 96.09,
+    "global_z": 3.3626,
+    "prize_z": 3.708,
+    "hybrid_z": 3.6389,
+    "global_rank": 503,
+    "prize_rank": 17,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.373,
+      "contribution": 0.9686,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.108,
+      "contribution": 0.8927,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.143,
+      "contribution": 0.4616,
+      "detail": "รูปแบบ \"ตอง + คู่\": กลุ่มนี้พบ 4.4% (ถ้าสุ่ม 4.3%)"
+     }
+    ]
+   },
+   {
+    "number": "226066",
+    "rank": 15,
+    "global_score": 87.075,
+    "prize_score": 97.283,
+    "hybrid_score": 96.04,
+    "global_z": 3.3496,
+    "prize_z": 3.7063,
+    "hybrid_z": 3.635,
+    "global_rank": 526,
+    "prize_rank": 18,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.969,
+      "contribution": 0.8527,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.933,
+      "contribution": 0.8424,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.52,
+      "contribution": 0.7236,
+      "detail": "หลักที่ 2→3: 2→6 พบ 10.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "906060",
+    "rank": 16,
+    "global_score": 86.123,
+    "prize_score": 97.269,
+    "hybrid_score": 95.813,
+    "global_z": 3.2646,
+    "prize_z": 3.7052,
+    "hybrid_z": 3.6171,
+    "global_rank": 743,
+    "prize_rank": 19,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.272,
+      "contribution": 0.9398,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 2.364,
+      "contribution": 0.6788,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.088,
+      "contribution": 0.4498,
+      "detail": "รูปแบบ \"ตอง + คู่\": กลุ่มนี้พบ 4.4% (ถ้าสุ่ม 4.3%)"
+     }
+    ]
+   },
+   {
+    "number": "226300",
+    "rank": 17,
+    "global_score": 92.556,
+    "prize_score": 95.455,
+    "hybrid_score": 95.804,
+    "global_z": 3.8394,
+    "prize_z": 3.5606,
+    "hybrid_z": 3.6163,
+    "global_rank": 49,
+    "prize_rank": 49,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.695,
+      "contribution": 1.0613,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.86,
+      "contribution": 0.8215,
+      "detail": "หลักที่ 2→3: 2→6 พบ 10.9% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.308,
+      "contribution": 0.6628,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "226060",
+    "rank": 18,
+    "global_score": 92.83,
+    "prize_score": 95.297,
+    "hybrid_score": 95.738,
+    "global_z": 3.8639,
+    "prize_z": 3.548,
+    "hybrid_z": 3.6112,
+    "global_rank": 46,
+    "prize_rank": 56,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.486,
+      "contribution": 1.0011,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 2.972,
+      "contribution": 0.8536,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "statistical",
+      "scope": "prize",
+      "z": 2.451,
+      "contribution": 0.7039,
+      "detail": "หลักที่ 2→3: 2→6 พบ 10.9% (ถ้าสุ่ม 10%)"
+     }
+    ]
+   },
+   {
+    "number": "206060",
+    "rank": 19,
+    "global_score": 91.07,
+    "prize_score": 95.627,
+    "hybrid_score": 95.606,
+    "global_z": 3.7066,
+    "prize_z": 3.5743,
+    "hybrid_z": 3.6007,
+    "global_rank": 98,
+    "prize_rank": 45,
+    "contributions": [
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.534,
+      "contribution": 1.0149,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.029,
+      "contribution": 0.8698,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 1.775,
+      "contribution": 0.3822,
+      "detail": "รูปแบบ \"ตอง + คู่\": กลุ่มนี้พบ 4.4% (ถ้าสุ่ม 4.3%)"
+     }
+    ]
+   },
+   {
+    "number": "806800",
+    "rank": 20,
+    "global_score": 86.716,
+    "prize_score": 96.771,
+    "hybrid_score": 95.545,
+    "global_z": 3.3176,
+    "prize_z": 3.6655,
+    "hybrid_z": 3.5959,
+    "global_rank": 605,
+    "prize_rank": 24,
+    "contributions": [
+     {
+      "group": "position",
+      "scope": "prize",
+      "z": 3.309,
+      "contribution": 0.9502,
+      "detail": "หลักที่ 3 เป็น 6: พบ 10.32% (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "digit",
+      "scope": "prize",
+      "z": 3.001,
+      "contribution": 0.862,
+      "detail": "มีเลข 0 ซึ่งพบ 10.11% ของทุกหลัก (ถ้าสุ่ม 10%)"
+     },
+     {
+      "group": "pattern",
+      "scope": "prize",
+      "z": 2.281,
+      "contribution": 0.4913,
+      "detail": "รูปแบบ \"ตอง + คู่\": กลุ่มนี้พบ 4.4% (ถ้าสุ่ม 4.3%)"
+     }
+    ]
+   }
+  ]
+ },
+ "alternatives": {
+  "first": {
+   "global": [
+    "226200",
+    "206200",
+    "220060",
+    "200902",
+    "200802",
+    "206202",
+    "200060",
+    "220902",
+    "000060",
+    "209200"
+   ],
+   "prize": [
+    "111411",
+    "111414",
+    "811411",
+    "111417",
+    "151411",
+    "511411",
+    "151454",
+    "105514",
+    "511454",
+    "181411"
+   ],
+   "A": [
+    "811411",
+    "100414",
+    "105514",
+    "111411",
+    "151411",
+    "100377",
+    "100564",
+    "111414",
+    "011411",
+    "411411"
+   ],
+   "B": [
+    "100004",
+    "100704",
+    "100564",
+    "100414",
+    "100005",
+    "105604",
+    "100011",
+    "100070",
+    "100604",
+    "100377"
+   ],
+   "C": [
+    "100004",
+    "100070",
+    "100005",
+    "100704",
+    "100006",
+    "100700",
+    "100600",
+    "100564",
+    "100304",
+    "100604"
+   ],
+   "D": [
+    "100070",
+    "100004",
+    "100006",
+    "100005",
+    "100060",
+    "100600",
+    "200004",
+    "100700",
+    "100002",
+    "100704"
+   ],
+   "E": [
+    "100070",
+    "100006",
+    "200070",
+    "100060",
+    "100004",
+    "200006",
+    "200060",
+    "200004",
+    "100002",
+    "000070"
+   ],
+   "F": [
+    "200060",
+    "200070",
+    "200006",
+    "000060",
+    "100060",
+    "200200",
+    "100070",
+    "200002",
+    "000070",
+    "200000"
+   ]
+  },
+  "second": {
+   "global": [
+    "226200",
+    "206200",
+    "220060",
+    "200902",
+    "200802",
+    "206202",
+    "200060",
+    "220902",
+    "000060",
+    "209200"
+   ],
+   "prize": [
+    "370702",
+    "270002",
+    "270222",
+    "372002",
+    "222702",
+    "372702",
+    "370002",
+    "272222",
+    "770702",
+    "370202"
+   ],
+   "A": [
+    "270002",
+    "220702",
+    "000702",
+    "222702",
+    "220002",
+    "200702",
+    "222002",
+    "800002",
+    "000002",
+    "224002"
+   ],
+   "B": [
+    "220702",
+    "270002",
+    "220002",
+    "000702",
+    "800002",
+    "000002",
+    "200702",
+    "222702",
+    "200002",
+    "300002"
+   ],
+   "C": [
+    "220702",
+    "220002",
+    "000002",
+    "800002",
+    "200702",
+    "200002",
+    "000702",
+    "270002",
+    "300002",
+    "400002"
+   ],
+   "D": [
+    "220002",
+    "000002",
+    "200002",
+    "800002",
+    "220702",
+    "220902",
+    "200702",
+    "200802",
+    "200902",
+    "800202"
+   ],
+   "E": [
+    "200902",
+    "200802",
+    "220002",
+    "220902",
+    "200002",
+    "000002",
+    "800002",
+    "226200",
+    "800202",
+    "220702"
+   ],
+   "F": [
+    "226200",
+    "200902",
+    "200802",
+    "220902",
+    "200002",
+    "000002",
+    "220002",
+    "800202",
+    "800002",
+    "000902"
+   ]
+  },
+  "third": {
+   "global": [
+    "226200",
+    "206200",
+    "220060",
+    "200902",
+    "200802",
+    "206202",
+    "200060",
+    "220902",
+    "000060",
+    "209200"
+   ],
+   "prize": [
+    "355658",
+    "355655",
+    "387558",
+    "055658",
+    "387555",
+    "055651",
+    "355651",
+    "355650",
+    "055655",
+    "055653"
+   ],
+   "A": [
+    "355650",
+    "055650",
+    "056550",
+    "387558",
+    "087550",
+    "055658",
+    "056551",
+    "355658",
+    "055651",
+    "056554"
+   ],
+   "B": [
+    "056550",
+    "055650",
+    "087550",
+    "355650",
+    "067550",
+    "056551",
+    "065650",
+    "356550",
+    "056554",
+    "056650"
+   ],
+   "C": [
+    "056550",
+    "056650",
+    "055650",
+    "087550",
+    "065650",
+    "067550",
+    "356550",
+    "066550",
+    "056554",
+    "056558"
+   ],
+   "D": [
+    "056550",
+    "056200",
+    "000200",
+    "056650",
+    "056660",
+    "006200",
+    "000700",
+    "220200",
+    "056050",
+    "220700"
+   ],
+   "E": [
+    "056200",
+    "000200",
+    "226200",
+    "206200",
+    "006200",
+    "220200",
+    "200200",
+    "260200",
+    "209200",
+    "220700"
+   ],
+   "F": [
+    "226200",
+    "206200",
+    "000200",
+    "056200",
+    "006200",
+    "200200",
+    "209200",
+    "220200",
+    "260200",
+    "220060"
+   ]
+  },
+  "fourth": {
+   "global": [
+    "226200",
+    "206200",
+    "220060",
+    "200902",
+    "200802",
+    "206202",
+    "200060",
+    "220902",
+    "000060",
+    "209200"
+   ],
+   "prize": [
+    "200002",
+    "249002",
+    "200202",
+    "200992",
+    "400092",
+    "249000",
+    "000002",
+    "249202",
+    "249092",
+    "240090"
+   ],
+   "A": [
+    "200002",
+    "200202",
+    "000002",
+    "200000",
+    "246202",
+    "249202",
+    "249002",
+    "200200",
+    "200020",
+    "400002"
+   ],
+   "B": [
+    "200002",
+    "200202",
+    "000002",
+    "200000",
+    "200200",
+    "246202",
+    "249202",
+    "400002",
+    "000202",
+    "200020"
+   ],
+   "C": [
+    "200002",
+    "200202",
+    "200000",
+    "000002",
+    "200200",
+    "246202",
+    "000202",
+    "249200",
+    "200060",
+    "400002"
+   ],
+   "D": [
+    "200002",
+    "200000",
+    "200202",
+    "000002",
+    "200200",
+    "200060",
+    "249200",
+    "000000",
+    "000202",
+    "246202"
+   ],
+   "E": [
+    "200002",
+    "200000",
+    "200200",
+    "200202",
+    "000002",
+    "200060",
+    "200902",
+    "249200",
+    "000000",
+    "000200"
+   ],
+   "F": [
+    "200002",
+    "200902",
+    "200060",
+    "200200",
+    "200000",
+    "000002",
+    "200202",
+    "226200",
+    "000060",
+    "000200"
+   ]
+  },
+  "fifth": {
+   "global": [
+    "226200",
+    "206200",
+    "220060",
+    "200902",
+    "200802",
+    "206202",
+    "200060",
+    "220902",
+    "000060",
+    "209200"
+   ],
+   "prize": [
+    "686060",
+    "680060",
+    "666800",
+    "220060",
+    "806060",
+    "680660",
+    "686806",
+    "226660",
+    "806660",
+    "666080"
+   ],
+   "A": [
+    "220060",
+    "680060",
+    "806060",
+    "226200",
+    "226660",
+    "266060",
+    "686060",
+    "220800",
+    "626060",
+    "806660"
+   ],
+   "B": [
+    "220060",
+    "226200",
+    "806060",
+    "680060",
+    "220800",
+    "266060",
+    "226660",
+    "626060",
+    "686060",
+    "226300"
+   ],
+   "C": [
+    "220060",
+    "226200",
+    "220800",
+    "806060",
+    "680060",
+    "266060",
+    "226660",
+    "206200",
+    "220070",
+    "226060"
+   ],
+   "D": [
+    "220060",
+    "226200",
+    "220800",
+    "206200",
+    "806060",
+    "220070",
+    "202060",
+    "226060",
+    "266060",
+    "226300"
+   ],
+   "E": [
+    "226200",
+    "220060",
+    "206200",
+    "220800",
+    "220070",
+    "202060",
+    "226000",
+    "226060",
+    "226300",
+    "806060"
+   ],
+   "F": [
+    "226200",
+    "220060",
+    "206200",
+    "220800",
+    "220070",
+    "202060",
+    "226000",
+    "200060",
+    "226060",
+    "220006"
+   ]
+  }
+ },
+ "random_seed": null,
+ "evaluation_status": "pending",
+ "small_predictions": {
+  "model_version": "small-v1",
+  "config_sha": "767b4dc0f9700d0f7550ad99713356ab991cf356e6ba36fe3d830d56e4faab12",
+  "code_sha": "5a9e840dc8eecd271783c99b994c5b48ffadff661aed7a9998d90fe344e5fdb0",
+  "candidate_counts": {
+   "last2": 5,
+   "back3": 10,
+   "front3": 10
+  },
+  "feature_weights": {
+   "position": 0.35,
+   "digit": 0.15,
+   "number": 0.25,
+   "recent": 0.25
+  },
+  "recent_draws": 24,
+  "backtest": {
+   "generated_at": "2027-01-02T16:44:43Z",
+   "data_through": "2027-01-02",
+   "holdout": {
+    "last2": {
+     "draws": 237,
+     "hits": 11,
+     "mean_pct": 0.4923
+    },
+    "back3": {
+     "draws": 237,
+     "hits": 7,
+     "mean_pct": 0.4847
+    },
+    "front3": {
+     "draws": 170,
+     "hits": 1,
+     "mean_pct": 0.5134
+    }
+   }
+  },
+  "predictions": {
+   "last2": {
+    "rows": [
+     {
+      "number": "65",
+      "rank": 1,
+      "score": 100.0,
+      "z": 2.2265,
+      "times_drawn": 12,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.1348,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 6: 12.4%, หลักหน่วย 5: 11.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.5441,
+        "detail": "เลขนี้เคยออก 12 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "69",
+      "rank": 2,
+      "score": 92.227,
+      "z": 1.8828,
+      "times_drawn": 13,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.9175,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 6: 12.4%, หลักหน่วย 9: 10.7% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.6359,
+        "detail": "เลขนี้เคยออก 13 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "66",
+      "rank": 3,
+      "score": 88.66,
+      "z": 1.7251,
+      "times_drawn": 9,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.9547,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 6: 12.4%, หลักหน่วย 6: 10.8% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "digit",
+        "contribution": 0.4468,
+        "detail": "ตัวเลขนี้ทุกหลักรวมกัน — 6: 11.6% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "62",
+      "rank": 4,
+      "score": 87.782,
+      "z": 1.6863,
+      "times_drawn": 10,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.8419,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 6: 12.4%, หลักหน่วย 2: 10.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.339,
+        "detail": "เลขนี้เคยออก 10 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "52",
+      "rank": 5,
+      "score": 85.127,
+      "z": 1.5688,
+      "times_drawn": 12,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.7422,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 5: 12.0%, หลักหน่วย 2: 10.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.5441,
+        "detail": "เลขนี้เคยออก 12 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "67",
+      "rank": 6,
+      "score": 83.89,
+      "z": 1.5141,
+      "times_drawn": 10,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.7646,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 6: 12.4%, หลักหน่วย 7: 10.2% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.339,
+        "detail": "เลขนี้เคยออก 10 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "58",
+      "rank": 7,
+      "score": 82.436,
+      "z": 1.4498,
+      "times_drawn": 10,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.7038,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 5: 12.0%, หลักหน่วย 8: 10.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.339,
+        "detail": "เลขนี้เคยออก 10 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "98",
+      "rank": 8,
+      "score": 81.869,
+      "z": 1.4248,
+      "times_drawn": 13,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 0.6359,
+        "detail": "เลขนี้เคยออก 13 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       },
+       {
+        "group": "position",
+        "contribution": 0.6011,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 9: 11.6%, หลักหน่วย 8: 10.3% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "95",
+      "rank": 9,
+      "score": 80.785,
+      "z": 1.3768,
+      "times_drawn": 10,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.9324,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 9: 11.6%, หลักหน่วย 5: 11.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "digit",
+        "contribution": 0.4056,
+        "detail": "ตัวเลขนี้ทุกหลักรวมกัน — 5: 11.8%, 9: 11.2% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "85",
+      "rank": 10,
+      "score": 80.595,
+      "z": 1.3684,
+      "times_drawn": 15,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 0.8025,
+        "detail": "เลขนี้เคยออก 15 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       },
+       {
+        "group": "position",
+        "contribution": 0.4081,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 8: 9.8%, หลักหน่วย 5: 11.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "92",
+      "rank": 11,
+      "score": 79.922,
+      "z": 1.3386,
+      "times_drawn": 13,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.6395,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 9: 11.6%, หลักหน่วย 2: 10.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.6359,
+        "detail": "เลขนี้เคยออก 13 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "55",
+      "rank": 12,
+      "score": 79.409,
+      "z": 1.316,
+      "times_drawn": 7,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.0351,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 5: 12.0%, หลักหน่วย 5: 11.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "digit",
+        "contribution": 0.4788,
+        "detail": "ตัวเลขนี้ทุกหลักรวมกัน — 5: 11.8% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "61",
+      "rank": 13,
+      "score": 79.159,
+      "z": 1.3049,
+      "times_drawn": 10,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.6856,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 6: 12.4%, หลักหน่วย 1: 9.9% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.339,
+        "detail": "เลขนี้เคยออก 10 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "57",
+      "rank": 14,
+      "score": 79.004,
+      "z": 1.2981,
+      "times_drawn": 11,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.6649,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 5: 12.0%, หลักหน่วย 7: 10.2% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.4455,
+        "detail": "เลขนี้เคยออก 11 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "06",
+      "rank": 15,
+      "score": 78.634,
+      "z": 1.2817,
+      "times_drawn": 12,
+      "contributions": [
+       {
+        "group": "recent",
+        "contribution": 0.5473,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักสิบ 0: 29.2%, หลักหน่วย 6: 8.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.5441,
+        "detail": "เลขนี้เคยออก 12 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "56",
+      "rank": 16,
+      "score": 78.497,
+      "z": 1.2757,
+      "times_drawn": 8,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.855,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 5: 12.0%, หลักหน่วย 6: 10.8% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "digit",
+        "contribution": 0.4628,
+        "detail": "ตัวเลขนี้ทุกหลักรวมกัน — 5: 11.8%, 6: 11.6% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "59",
+      "rank": 17,
+      "score": 78.218,
+      "z": 1.2633,
+      "times_drawn": 10,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.8178,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 5: 12.0%, หลักหน่วย 9: 10.7% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "digit",
+        "contribution": 0.4056,
+        "detail": "ตัวเลขนี้ทุกหลักรวมกัน — 5: 11.8%, 9: 11.2% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "64",
+      "rank": 18,
+      "score": 76.743,
+      "z": 1.1981,
+      "times_drawn": 12,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 0.5441,
+        "detail": "เลขนี้เคยออก 12 ครั้ง (ถ้าสุ่ม คาดไว้ราว 7.7 ครั้ง)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.3281,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักสิบ 6: 16.7%, หลักหน่วย 4: 12.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "05",
+      "rank": 19,
+      "score": 75.459,
+      "z": 1.1413,
+      "times_drawn": 9,
+      "contributions": [
+       {
+        "group": "recent",
+        "contribution": 0.5317,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักสิบ 0: 29.2%, หลักหน่วย 5: 8.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "position",
+        "contribution": 0.2845,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 0: 9.4%, หลักหน่วย 5: 11.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "68",
+      "rank": 20,
+      "score": 73.509,
+      "z": 1.0551,
+      "times_drawn": 5,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.8035,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักสิบ 6: 12.4%, หลักหน่วย 8: 10.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.3891,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักสิบ 6: 16.7%, หลักหน่วย 8: 16.7% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     }
+    ],
+    "training_draws": 765,
+    "training_numbers": 765,
+    "first_draw": "1995-01-16",
+    "last_draw": "2027-01-02",
+    "space": 100
+   },
+   "back3": {
+    "rows": [
+     {
+      "number": "094",
+      "rank": 1,
+      "score": 100.0,
+      "z": 3.2317,
+      "times_drawn": 9,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 1.1644,
+        "detail": "เลขนี้เคยออก 9 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       },
+       {
+        "group": "position",
+        "contribution": 1.1532,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 0: 10.3%, หลักสิบ 9: 10.4%, หลักหน่วย 4: 11.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "006",
+      "rank": 2,
+      "score": 96.952,
+      "z": 3.0439,
+      "times_drawn": 4,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.4307,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 0: 10.3%, หลักสิบ 0: 11.2%, หลักหน่วย 6: 11.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.7051,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 0: 18.8%, หลักสิบ 0: 14.6%, หลักหน่วย 6: 12.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "606",
+      "rank": 3,
+      "score": 94.468,
+      "z": 2.8908,
+      "times_drawn": 9,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.307,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 6: 10.1%, หลักสิบ 0: 11.2%, หลักหน่วย 6: 11.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 1.1644,
+        "detail": "เลขนี้เคยออก 9 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "004",
+      "rank": 4,
+      "score": 93.671,
+      "z": 2.8417,
+      "times_drawn": 3,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.5235,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 0: 10.3%, หลักสิบ 0: 11.2%, หลักหน่วย 4: 11.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.6948,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 0: 18.8%, หลักสิบ 0: 14.6%, หลักหน่วย 4: 12.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "044",
+      "rank": 5,
+      "score": 92.189,
+      "z": 2.7504,
+      "times_drawn": 8,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 1.0478,
+        "detail": "เลขนี้เคยออก 8 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       },
+       {
+        "group": "position",
+        "contribution": 0.7346,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 0: 10.3%, หลักสิบ 4: 9.6%, หลักหน่วย 4: 11.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "008",
+      "rank": 6,
+      "score": 91.501,
+      "z": 2.708,
+      "times_drawn": 7,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 0.9188,
+        "detail": "เลขนี้เคยออก 7 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.9087,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 0: 18.8%, หลักสิบ 0: 14.6%, หลักหน่วย 8: 14.6% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "074",
+      "rank": 7,
+      "score": 89.566,
+      "z": 2.5888,
+      "times_drawn": 6,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.1934,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 0: 10.3%, หลักสิบ 7: 10.5%, หลักหน่วย 4: 11.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.7747,
+        "detail": "เลขนี้เคยออก 6 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "007",
+      "rank": 8,
+      "score": 89.562,
+      "z": 2.5885,
+      "times_drawn": 5,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.8175,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 0: 10.3%, หลักสิบ 0: 11.2%, หลักหน่วย 7: 10.0% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.7755,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 0: 18.8%, หลักสิบ 0: 14.6%, หลักหน่วย 7: 12.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "064",
+      "rank": 9,
+      "score": 88.749,
+      "z": 2.5384,
+      "times_drawn": 4,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.8847,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 0: 10.3%, หลักสิบ 6: 9.9%, หลักหน่วย 4: 11.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.7737,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 0: 18.8%, หลักสิบ 6: 14.6%, หลักหน่วย 4: 12.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "906",
+      "rank": 10,
+      "score": 87.453,
+      "z": 2.4585,
+      "times_drawn": 6,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.2861,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 9: 10.0%, หลักสิบ 0: 11.2%, หลักหน่วย 6: 11.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.7747,
+        "detail": "เลขนี้เคยออก 6 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "206",
+      "rank": 11,
+      "score": 86.901,
+      "z": 2.4245,
+      "times_drawn": 4,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.6504,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 2: 10.8%, หลักสิบ 0: 11.2%, หลักหน่วย 6: 11.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.4227,
+        "detail": "เลขนี้เคยออก 4 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "304",
+      "rank": 12,
+      "score": 85.893,
+      "z": 2.3624,
+      "times_drawn": 6,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.358,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 3: 10.0%, หลักสิบ 0: 11.2%, หลักหน่วย 4: 11.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.7747,
+        "detail": "เลขนี้เคยออก 6 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "904",
+      "rank": 13,
+      "score": 85.141,
+      "z": 2.316,
+      "times_drawn": 5,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.3789,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 9: 10.0%, หลักสิบ 0: 11.2%, หลักหน่วย 4: 11.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.6113,
+        "detail": "เลขนี้เคยออก 5 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "066",
+      "rank": 14,
+      "score": 84.79,
+      "z": 2.2944,
+      "times_drawn": 3,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.7919,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 0: 10.3%, หลักสิบ 6: 9.9%, หลักหน่วย 6: 11.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.784,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 0: 18.8%, หลักสิบ 6: 14.6%, หลักหน่วย 6: 12.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "664",
+      "rank": 15,
+      "score": 84.373,
+      "z": 2.2687,
+      "times_drawn": 8,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 1.0478,
+        "detail": "เลขนี้เคยออก 8 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       },
+       {
+        "group": "position",
+        "contribution": 0.7611,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 6: 10.1%, หลักสิบ 6: 9.9%, หลักหน่วย 4: 11.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "806",
+      "rank": 16,
+      "score": 84.263,
+      "z": 2.262,
+      "times_drawn": 7,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 0.9188,
+        "detail": "เลขนี้เคยออก 7 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       },
+       {
+        "group": "position",
+        "contribution": 0.7596,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 8: 9.1%, หลักสิบ 0: 11.2%, หลักหน่วย 6: 11.3% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "796",
+      "rank": 17,
+      "score": 82.78,
+      "z": 2.1706,
+      "times_drawn": 4,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.8949,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 7: 10.0%, หลักสิบ 9: 10.4%, หลักหน่วย 6: 11.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.5834,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 7: 16.7%, หลักสิบ 9: 12.5%, หลักหน่วย 6: 12.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "086",
+      "rank": 18,
+      "score": 82.519,
+      "z": 2.1545,
+      "times_drawn": 4,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.4683,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 0: 10.3%, หลักสิบ 8: 11.3%, หลักหน่วย 6: 11.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.4227,
+        "detail": "เลขนี้เคยออก 4 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "046",
+      "rank": 19,
+      "score": 81.707,
+      "z": 2.1044,
+      "times_drawn": 4,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.6418,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 0: 10.3%, หลักสิบ 4: 9.6%, หลักหน่วย 6: 11.3% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.5827,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 0: 18.8%, หลักสิบ 4: 10.4%, หลักหน่วย 6: 12.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "784",
+      "rank": 20,
+      "score": 81.074,
+      "z": 2.0655,
+      "times_drawn": 5,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.3955,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 7: 10.0%, หลักสิบ 8: 11.3%, หลักหน่วย 4: 11.5% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.6113,
+        "detail": "เลขนี้เคยออก 5 ครั้ง (ถ้าสุ่ม คาดไว้ราว 2.5 ครั้ง)"
+       }
+      ]
+     }
+    ],
+    "training_draws": 765,
+    "training_numbers": 2520,
+    "first_draw": "1995-01-16",
+    "last_draw": "2027-01-02",
+    "space": 1000
+   },
+   "front3": {
+    "rows": [
+     {
+      "number": "318",
+      "rank": 1,
+      "score": 100.0,
+      "z": 3.0477,
+      "times_drawn": 3,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 1.2005,
+        "detail": "เลขนี้เคยออก 3 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       },
+       {
+        "group": "position",
+        "contribution": 0.9863,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 3: 11.5%, หลักสิบ 1: 11.3%, หลักหน่วย 8: 10.4% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "111",
+      "rank": 2,
+      "score": 94.19,
+      "z": 2.7106,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.8302,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 1: 10.7%, หลักสิบ 1: 11.3%, หลักหน่วย 1: 10.6% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "931",
+      "rank": 3,
+      "score": 91.564,
+      "z": 2.5582,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.2725,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 9: 10.7%, หลักสิบ 3: 13.0%, หลักหน่วย 1: 10.6% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "912",
+      "rank": 4,
+      "score": 91.043,
+      "z": 2.528,
+      "times_drawn": 3,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 1.2005,
+        "detail": "เลขนี้เคยออก 3 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.6234,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 9: 12.5%, หลักสิบ 1: 16.7%, หลักหน่วย 2: 10.4% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "300",
+      "rank": 5,
+      "score": 90.023,
+      "z": 2.4688,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.9361,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 3: 11.5%, หลักสิบ 0: 10.6%, หลักหน่วย 0: 10.9% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "210",
+      "rank": 6,
+      "score": 89.737,
+      "z": 2.4522,
+      "times_drawn": 1,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.2022,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 2: 11.7%, หลักสิบ 1: 11.3%, หลักหน่วย 0: 10.9% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.5992,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 2: 12.5%, หลักสิบ 1: 16.7%, หลักหน่วย 0: 12.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "310",
+      "rank": 7,
+      "score": 89.459,
+      "z": 2.4361,
+      "times_drawn": 1,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.1511,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 3: 11.5%, หลักสิบ 1: 11.3%, หลักหน่วย 0: 10.9% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "digit",
+        "contribution": 0.4795,
+        "detail": "ตัวเลขนี้ทุกหลักรวมกัน — 0: 10.1%, 1: 10.9%, 3: 11.4% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "131",
+      "rank": 8,
+      "score": 89.387,
+      "z": 2.4319,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.2725,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 1: 10.7%, หลักสิบ 3: 13.0%, หลักหน่วย 1: 10.6% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "238",
+      "rank": 9,
+      "score": 89.007,
+      "z": 2.4098,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.4798,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 2: 11.7%, หลักสิบ 3: 13.0%, หลักหน่วย 8: 10.4% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "231",
+      "rank": 10,
+      "score": 88.725,
+      "z": 2.3935,
+      "times_drawn": 1,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.5355,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 2: 11.7%, หลักสิบ 3: 13.0%, หลักหน่วย 1: 10.6% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "digit",
+        "contribution": 0.5696,
+        "detail": "ตัวเลขนี้ทุกหลักรวมกัน — 1: 10.9%, 2: 10.5%, 3: 11.4% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "901",
+      "rank": 11,
+      "score": 88.592,
+      "z": 2.3858,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.7524,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 9: 12.5%, หลักสิบ 0: 14.6%, หลักหน่วย 1: 14.6% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "530",
+      "rank": 12,
+      "score": 88.506,
+      "z": 2.3808,
+      "times_drawn": 3,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.2709,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 5: 10.4%, หลักสิบ 3: 13.0%, หลักหน่วย 0: 10.9% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 1.2005,
+        "detail": "เลขนี้เคยออก 3 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "331",
+      "rank": 13,
+      "score": 88.448,
+      "z": 2.3774,
+      "times_drawn": 1,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.4844,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 3: 11.5%, หลักสิบ 3: 13.0%, หลักหน่วย 1: 10.6% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "digit",
+        "contribution": 0.7397,
+        "detail": "ตัวเลขนี้ทุกหลักรวมกัน — 1: 10.9%, 3: 11.4% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "918",
+      "rank": 14,
+      "score": 88.309,
+      "z": 2.3694,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       },
+       {
+        "group": "position",
+        "contribution": 0.7744,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 9: 10.7%, หลักสิบ 1: 11.3%, หลักหน่วย 8: 10.4% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "930",
+      "rank": 15,
+      "score": 87.772,
+      "z": 2.3382,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.3816,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 9: 10.7%, หลักสิบ 3: 13.0%, หลักหน่วย 0: 10.9% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "510",
+      "rank": 16,
+      "score": 86.841,
+      "z": 2.2842,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.8285,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 5: 10.4%, หลักสิบ 1: 11.3%, หลักหน่วย 0: 10.9% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "913",
+      "rank": 17,
+      "score": 86.119,
+      "z": 2.2423,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       },
+       {
+        "group": "position",
+        "contribution": 0.5427,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 9: 10.7%, หลักสิบ 1: 11.3%, หลักหน่วย 3: 9.6% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     },
+     {
+      "number": "116",
+      "rank": 18,
+      "score": 86.111,
+      "z": 2.2418,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.8302,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 1: 10.7%, หลักสิบ 1: 11.3%, หลักหน่วย 6: 10.6% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "206",
+      "rank": 19,
+      "score": 86.013,
+      "z": 2.2362,
+      "times_drawn": 2,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 0.8782,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 2: 11.7%, หลักสิบ 0: 10.6%, หลักหน่วย 6: 10.6% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "number",
+        "contribution": 0.8252,
+        "detail": "เลขนี้เคยออก 2 ครั้ง (ถ้าสุ่ม คาดไว้ราว 0.5 ครั้ง)"
+       }
+      ]
+     },
+     {
+      "number": "218",
+      "rank": 20,
+      "score": 85.471,
+      "z": 2.2047,
+      "times_drawn": 1,
+      "contributions": [
+       {
+        "group": "position",
+        "contribution": 1.0374,
+        "detail": "พบบ่อยแค่ไหนในแต่ละหลัก — หลักร้อย 2: 11.7%, หลักสิบ 1: 11.3%, หลักหน่วย 8: 10.4% (ถ้าสุ่ม 10%)"
+       },
+       {
+        "group": "recent",
+        "contribution": 0.6378,
+        "detail": "ช่วง 24 งวดล่าสุด — หลักร้อย 2: 12.5%, หลักสิบ 1: 16.7%, หลักหน่วย 8: 12.5% (ถ้าสุ่ม 10%)"
+       }
+      ]
+     }
+    ],
+    "training_draws": 270,
+    "training_numbers": 540,
+    "first_draw": "2015-09-01",
+    "last_draw": "2027-01-02",
+    "space": 1000
+   }
+  }
+ },
+ "content_sha256": "5e2d6a71217deec7cf1981e27e70e601e7eb464d76e1bafa588b7f1bf1756612"
+}
